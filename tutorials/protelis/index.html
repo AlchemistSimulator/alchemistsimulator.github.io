@@ -18,31 +18,31 @@
     <meta property="og:type" content="website">
     <meta itemprop="name" content="Protelis Incarnation Tutorial :: Documentation for the Alchemist Simulator">
     <meta itemprop="description" content="Ready-to-run examples of increasing complexity with the Protelis incarnation">
-    <meta itemprop="wordCount" content="727">
+    <meta itemprop="wordCount" content="741">
     <meta itemprop="keywords" content="Protelis,Tutorial,Aggregate,Aggregate Computing,Aggregate Programming">
     <title>Protelis Incarnation Tutorial :: Documentation for the Alchemist Simulator</title>
     <link href="../../tutorials/protelis/index.xml" rel="alternate" type="application/rss+xml" title="Protelis Incarnation Tutorial :: Documentation for the Alchemist Simulator">
-    <link href="../../images/logo.svg?1795484285" rel="icon" type="image/svg+xml">
-    <link href="../../css/auto-complete/auto-complete.min.css?1795484285" rel="stylesheet">
-    <script src="../../js/auto-complete/auto-complete.min.js?1795484285" defer></script>
-    <script src="../../js/search-lunr.min.js?1795484285" defer></script>
-    <script src="../../js/search.min.js?1795484285" defer></script>
+    <link href="../../images/logo.svg?1798172148" rel="icon" type="image/svg+xml">
+    <link href="../../css/auto-complete/auto-complete.min.css?1798172148" rel="stylesheet">
+    <script src="../../js/auto-complete/auto-complete.min.js?1798172148" defer></script>
+    <script src="../../js/search-lunr.min.js?1798172148" defer></script>
+    <script src="../../js/search.min.js?1798172148" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="../../searchindex.en.js?1795484285";
+      window.relearn.index_js_url="../../searchindex.en.js?1798172148";
     </script>
-    <script src="../../js/lunr/lunr.min.js?1795484285" defer></script>
-    <script src="../../js/lunr/lunr.stemmer.support.min.js?1795484285" defer></script>
-    <script src="../../js/lunr/lunr.multi.min.js?1795484285" defer></script>
-    <script src="../../js/lunr/lunr.en.min.js?1795484285" defer></script>
+    <script src="../../js/lunr/lunr.min.js?1798172148" defer></script>
+    <script src="../../js/lunr/lunr.stemmer.support.min.js?1798172148" defer></script>
+    <script src="../../js/lunr/lunr.multi.min.js?1798172148" defer></script>
+    <script src="../../js/lunr/lunr.en.min.js?1798172148" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['en'];
     </script>
-    <link href="../../fonts/fontawesome/css/fontawesome-all.min.css?1795484285" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../fonts/fontawesome/css/fontawesome-all.min.css?1795484285" rel="stylesheet"></noscript>
-    <link href="../../css/perfect-scrollbar/perfect-scrollbar.min.css?1795484285" rel="stylesheet">
-    <link href="../../css/theme.min.css?1795484285" rel="stylesheet">
-    <link href="../../css/format-html.min.css?1795484285" rel="stylesheet" id="R-format-style">
+    <link href="../../fonts/fontawesome/css/fontawesome-all.min.css?1798172148" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../fonts/fontawesome/css/fontawesome-all.min.css?1798172148" rel="stylesheet"></noscript>
+    <link href="../../css/perfect-scrollbar/perfect-scrollbar.min.css?1798172148" rel="stylesheet">
+    <link href="../../css/theme.min.css?1798172148" rel="stylesheet">
+    <link href="../../css/format-html.min.css?1798172148" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -123,13 +123,11 @@
   </ul>
 
   <ul>
-    <li><a href="#how-to-launch">How to launch</a>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#using-gradle">Using Gradle</a></li>
-      </ul>
-    </li>
-    <li><a href="#graphic-interface-shortcuts">Graphic interface shortcuts</a></li>
+    <li><a href="#quick-start">Quick start</a></li>
+    <li><a href="#the-exercises">The exercises</a></li>
+    <li><a href="#using-the-graphical-interface">Using the graphical interface</a></li>
+    <li><a href="#experimenting">Experimenting</a></li>
+    <li><a href="#learn-more">Learn more</a></li>
   </ul>
 </nav>
                 </div>
@@ -207,126 +205,184 @@ and we&rsquo;ll get back to you.</p>
   </div>
 </details>
 <h1 id="alchemist-tutorial-with-protelis">Alchemist tutorial with Protelis</h1>
-<p>This tutorial includes a series of exercises of increasing complexity that showcase the Alchemist simulator's Protelis incarnation.</p>
-<h2 id="how-to-launch">How to launch</h2>
-<h3 id="prerequisites">Prerequisites</h3>
-<p>The only prerequisite is a Java version compatible with Gradle.
-This project is configured to automatically upgrade the version of Gradle it relies upon,
-so usually the last entry of the <a href="https://docs.gradle.org/current/userguide/compatibility.html" rel="external">Gradle-Java compatibility matrix</a> is the one to consider.
-At the time of writing, the minimum required version is Java 8.
-You can verify the version by running <code>java -version</code> in a terminal.
-In case you have no Java installed, we suggest to use the latest LTS version from <a href="https://adoptopenjdk.net/" rel="external">AdoptOpenJDK</a>.</p>
-<p>Note that, internally, the simulator requires Java 11 or above.
-The project is configured to self-provision a compatible Java environment,
-assuming that network connection is available.</p>
-<h3 id="using-gradle">Using Gradle</h3>
-<p>The easiest way to launch the examples is by relying on the pre-configured <a href="http://gradle.org/" rel="external">Gradle</a> build script.
-It will automatically download all the required libraries, set up the environment, and execute the simulator via command line for you.</p>
-<p>Gradle has been preconfigured in this repository for executing available Alchemist simulations inside <code>src/main/yaml/</code>.
-For each such file, one Gradle task is generated.
-By executing <code>./gradlew tasks</code>, these tasks will be displayed in the <code>Run Alchemist tasks</code> category, similar to (this may change):</p>
-<div class="highlight wrap-code" dir="auto"><pre tabindex="0"><code>Run Alchemist tasks
--------------------
-run00-minimal - Launches simulation 00-minimal
-run01-nodes - Launches simulation 01-nodes
-run02-manynodes - Launches simulation 02-manynodes
-run03-grid - Launches simulation 03-grid
-run04-perturb-grid - Launches simulation 04-perturb-grid
-run05-content - Launches simulation 05-content
-run06-program - Launches simulation 06-program
-run07-gradient - Launches simulation 07-gradient
-runAll - Launches all simulations</code></pre></div>
-<p>Alchemist uses JSON files for modelling effects with the classic Swing UI.
-If an effect file with the same name of the YAML simulation file is found in the <code>effects</code> folder,
-it will be loaded as default graphics file.
-If none is found, Alchemist will be started with the default effects set
-(you can always fiddle with the rendering from within the simulator).</p>
-<p>As first step, use <code>git</code> to locally clone this repository.</p>
-<p>In order to launch all simulations, open a terminal and move to the project root folder, then on UNIX:</p>
-<div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./gradlew runAll</span></span></code></pre></div>
-<p>On Windows:</p>
-<div class="highlight wrap-code" dir="auto"><pre tabindex="0"><code>gradlew.bat runAll</code></pre></div>
-<p>Note that the first launch will be rather slow, since Gradle will download all the required files.
-They will get cached in the user's home folder (as per Gradle normal behavior).</p>
-<h2 id="graphic-interface-shortcuts">Graphic interface shortcuts</h2>
-<p>The graphical interface that pops up when Alchemist is executed providing a YAML file on the command line is a stripped-down version of the one that shows when the simulator is invoked by <code>java -jar</code> or by double clicking.</p>
-<p>In order to use such interface, consider the following command list:</p>
+<p><a href="https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/actions/workflows/build-and-deploy.yml" rel="external"><a href="#R-image-fa8196273952c285e743c2d3e9911d7b" class="lightbox-link"><img alt="CI" class="lazy lightbox figure-image" loading="lazy" src="https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/actions/workflows/build-and-deploy.yml/badge.svg?branch=master" style="height: auto;width: auto;"></a>
+<a href="javascript:history.back();" class="lightbox-back" id="R-image-fa8196273952c285e743c2d3e9911d7b"><img alt="CI" class="lazy lightbox lightbox-image" loading="lazy" src="https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/actions/workflows/build-and-deploy.yml/badge.svg?branch=master"></a></a></p>
+<p>A series of exercises of increasing complexity on using <a href="https://protelis.github.io/" rel="external">Protelis</a>, an aggregate programming language,
+inside the <a href="https://alchemistsimulator.github.io/" rel="external">Alchemist</a> simulator.
+It starts from an empty world and ends with a network of devices computing their distance from a source.</p>
+<p>The tutorial covers how to write simulations. It does not teach the Protelis language itself.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>You need Git, an Internet connection, and Java 8 or later to launch <a href="https://gradle.org/" rel="external">Gradle</a>.
+Any recent release will do: if you have none, get the latest LTS from <a href="https://adoptium.net/" rel="external">Adoptium</a>.
+Gradle downloads everything else, including the Java versions needed to build and run the simulations.</p>
+<div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git clone https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial.git
+</span></span><span style="display:flex;"><span><span style="color:#ff5c57">cd</span> Protelis-Incarnation-tutorial
+</span></span><span style="display:flex;"><span>./gradlew run01-nodes</span></span></code></pre></div>
+<p>On Windows, use <code>gradlew.bat</code> in place of <code>./gradlew</code>.</p>
+<p>The first launch is slow, because of the downloads.
+When the window opens, press &lt;kbd&gt;L&lt;/kbd&gt; to show the link between the two nodes.
+Nothing moves yet: the first simulation with a program to run is <code>06-program</code>, which starts when you press &lt;kbd&gt;P&lt;/kbd&gt;.</p>
+<h2 id="the-exercises">The exercises</h2>
+<p>Follow them in order. For each one, open the simulation file, read its comments, launch it, then try changing it.</p>
 <table>
 	<thead>
 			<tr>
-					<th>Key binding</th>
-					<th>Active</th>
+					<th>Simulation file</th>
+					<th>Launch with</th>
+					<th>What it introduces</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><a href="https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/blob/master/src/main/yaml/00-minimal.yml" rel="external"><code>00-minimal</code></a></td>
+					<td><code>./gradlew run00-minimal</code></td>
+					<td>The smallest valid simulation: an empty world</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/blob/master/src/main/yaml/01-nodes.yml" rel="external"><code>01-nodes</code></a></td>
+					<td><code>./gradlew run01-nodes</code></td>
+					<td>Placing nodes, linking them, and using the interface</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/blob/master/src/main/yaml/02-manynodes.yml" rel="external"><code>02-manynodes</code></a></td>
+					<td><code>./gradlew run02-manynodes</code></td>
+					<td>Deploying 10000 nodes at random in a circle</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/blob/master/src/main/yaml/03-grid.yml" rel="external"><code>03-grid</code></a></td>
+					<td><code>./gradlew run03-grid</code></td>
+					<td>Deploying nodes on a regular grid</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/blob/master/src/main/yaml/04-perturb-grid.yml" rel="external"><code>04-perturb-grid</code></a></td>
+					<td><code>./gradlew run04-perturb-grid</code></td>
+					<td>Adding randomness to the grid</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/blob/master/src/main/yaml/05-content.yml" rel="external"><code>05-content</code></a></td>
+					<td><code>./gradlew run05-content</code></td>
+					<td>Giving nodes data (sensors), everywhere or in an area</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/blob/master/src/main/yaml/06-program.yml" rel="external"><code>06-program</code></a></td>
+					<td><code>./gradlew run06-program</code></td>
+					<td>Running a Protelis program written in the simulation file</td>
+			</tr>
+			<tr>
+					<td><a href="https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/blob/master/src/main/yaml/07-gradient.yml" rel="external"><code>07-gradient</code></a></td>
+					<td><code>./gradlew run07-gradient</code></td>
+					<td>Loading a program from a <a href="https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/blob/master/src/main/protelis/org/protelis/tutorial/distanceTo.pt" rel="external">Protelis module</a></td>
+			</tr>
+	</tbody>
+</table>
+<p><code>./gradlew runAll</code> launches all the simulations, and <code>./gradlew tasks</code> lists the available tasks.</p>
+<h2 id="using-the-graphical-interface">Using the graphical interface</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Input</th>
+					<th>When</th>
 					<th>Effect</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td>L</td>
+					<td>&lt;kbd&gt;P&lt;/kbd&gt;</td>
 					<td>always</td>
-					<td>(En/Dis)ables the painting of links between nodes</td>
+					<td>Plays or pauses the simulation</td>
 			</tr>
 			<tr>
-					<td>M</td>
+					<td>&lt;kbd&gt;R&lt;/kbd&gt;</td>
 					<td>always</td>
-					<td>(En/Dis)ables the painting of a marker on the closest node</td>
+					<td>Toggles real-time mode</td>
 			</tr>
 			<tr>
-					<td>Mouse pan</td>
-					<td>in normal mode</td>
-					<td>Moves around</td>
+					<td>&lt;kbd&gt;←&lt;/kbd&gt;</td>
+					<td>always</td>
+					<td>Slows the simulation down (the graphics update more often)</td>
+			</tr>
+			<tr>
+					<td>&lt;kbd&gt;→&lt;/kbd&gt;</td>
+					<td>always</td>
+					<td>Speeds the simulation up (the graphics update less often)</td>
+			</tr>
+			<tr>
+					<td>&lt;kbd&gt;L&lt;/kbd&gt;</td>
+					<td>always</td>
+					<td>Shows or hides the links between nodes</td>
+			</tr>
+			<tr>
+					<td>&lt;kbd&gt;M&lt;/kbd&gt;</td>
+					<td>always</td>
+					<td>Shows or hides the marker on the node closest to the pointer</td>
 			</tr>
 			<tr>
 					<td>Mouse wheel</td>
+					<td>always</td>
+					<td>Zooms in and out</td>
+			</tr>
+			<tr>
+					<td>Left button drag</td>
 					<td>in normal mode</td>
-					<td>Zooms in/out</td>
+					<td>Moves the view</td>
+			</tr>
+			<tr>
+					<td>Right button drag</td>
+					<td>in normal mode</td>
+					<td>Rotates the view</td>
 			</tr>
 			<tr>
 					<td>Double click</td>
-					<td>in normal mode</td>
-					<td>Opens a frame with the closest node information</td>
+					<td>marker visible</td>
+					<td>Shows the contents and program of the marked node</td>
 			</tr>
 			<tr>
-					<td>Right click</td>
-					<td>in normal mode</td>
-					<td>Enters screen rotation mode</td>
-			</tr>
-			<tr>
-					<td>P</td>
+					<td>&lt;kbd&gt;S&lt;/kbd&gt;</td>
 					<td>always</td>
-					<td>Plays/pauses the simulation</td>
+					<td>Enters or leaves select mode: drag a rectangle to select nodes</td>
 			</tr>
 			<tr>
-					<td>R</td>
-					<td>always</td>
-					<td>Enables the real-time mode</td>
-			</tr>
-			<tr>
-					<td>Left arrow</td>
-					<td>always</td>
-					<td>Speeds the simulation down (more calls to the graphics)</td>
-			</tr>
-			<tr>
-					<td>Right arrow</td>
-					<td>always</td>
-					<td>Speeds the simulation up (less calls to the graphics)</td>
-			</tr>
-			<tr>
-					<td>S</td>
-					<td>always</td>
-					<td>Enters / exits the select mode (nodes can be selected with the mouse)</td>
-			</tr>
-			<tr>
-					<td>O</td>
+					<td>&lt;kbd&gt;O&lt;/kbd&gt;</td>
 					<td>in select mode</td>
-					<td>Selected nodes can be moved by drag and drop</td>
+					<td>Moves the selected nodes: drag them to their new position</td>
 			</tr>
 			<tr>
-					<td>E</td>
+					<td>&lt;kbd&gt;E&lt;/kbd&gt;</td>
 					<td>in select mode</td>
-					<td>Enters edit mode (to manually change node contents)</td>
+					<td>Edits the contents of the selected nodes</td>
+			</tr>
+			<tr>
+					<td>&lt;kbd&gt;C&lt;/kbd&gt;</td>
+					<td>in select mode</td>
+					<td>Clones the selected nodes: click where to put the copies</td>
+			</tr>
+			<tr>
+					<td>&lt;kbd&gt;D&lt;/kbd&gt;</td>
+					<td>in select mode</td>
+					<td>Deletes the selected nodes</td>
 			</tr>
 	</tbody>
 </table>
+<h2 id="experimenting">Experimenting</h2>
+<ul>
+<li><strong>Add a simulation:</strong> create a <code>.yml</code> file in <code>src/main/yaml/</code>. Gradle generates a task named <code>run</code> followed by the
+file name: <code>my-test.yml</code> is launched by <code>./gradlew runMy-test</code>.</li>
+<li><strong>Change its look:</strong> save the effects from the interface as <code>effects/&amp;lt;simulation name&amp;gt;.json</code>,
+and they will be loaded at the next launch.</li>
+<li><strong>Write a Protelis module:</strong> add a <code>.pt</code> file in <code>src/main/protelis/</code>, in the folder matching its module name, as in
+<a href="https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/blob/master/src/main/protelis/org/protelis/tutorial/distanceTo.pt" rel="external"><code>distanceTo.pt</code></a>, then use the module name as <code>program</code> in the simulation file.</li>
+<li><strong>Run without the interface:</strong> add <code>-Pbatch=true</code>. The simulation stops after 2 simulated time units.</li>
+<li><strong>Check that everything works:</strong> <code>./gradlew test</code> runs every simulation without the interface.</li>
+</ul>
+<p>If Gradle reports a task as <code>UP-TO-DATE</code> and no window opens, nothing has changed since the last run.
+Add <code>--rerun</code> to launch it anyway:</p>
+<div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./gradlew run07-gradient --rerun</span></span></code></pre></div>
+<h2 id="learn-more">Learn more</h2>
+<ul>
+<li><a href="https://alchemistsimulator.github.io/" rel="external">Alchemist website and documentation</a></li>
+<li><a href="https://protelis.github.io/" rel="external">Protelis website and documentation</a></li>
+<li><a href="https://github.com/AlchemistSimulator/Protelis-Incarnation-tutorial/issues" rel="external">Report a problem with this tutorial</a></li>
+</ul>
 
   <footer class="footline">
   </footer>
@@ -417,7 +473,7 @@ They will get cached in the user's home folder (as per Gradle normal behavior).<
           </ul>
         </div>
 <div id="R-footer"><div class="padding">
-    <div><strong>Alchemist Simulator 50.0.8</strong></div>
+    <div><strong>Alchemist Simulator 50.0.9</strong></div>
     <br>
     <a
         class="github-button"
@@ -449,22 +505,22 @@ They will get cached in the user's home folder (as per Gradle normal behavior).<
 </div></div>
       </div>
     </aside>
-    <script src="../../js/js-yaml/js-yaml.min.js?1795484285" defer></script>
-    <script src="../../js/d3/d3-color.min.js?1795484285" defer></script>
-    <script src="../../js/d3/d3-dispatch.min.js?1795484285" defer></script>
-    <script src="../../js/d3/d3-drag.min.js?1795484285" defer></script>
-    <script src="../../js/d3/d3-ease.min.js?1795484285" defer></script>
-    <script src="../../js/d3/d3-interpolate.min.js?1795484285" defer></script>
-    <script src="../../js/d3/d3-selection.min.js?1795484285" defer></script>
-    <script src="../../js/d3/d3-timer.min.js?1795484285" defer></script>
-    <script src="../../js/d3/d3-transition.min.js?1795484285" defer></script>
-    <script src="../../js/d3/d3-zoom.min.js?1795484285" defer></script>
-    <script src="../../js/mermaid/mermaid.min.js?1795484285" defer></script>
+    <script src="../../js/js-yaml/js-yaml.min.js?1798172148" defer></script>
+    <script src="../../js/d3/d3-color.min.js?1798172148" defer></script>
+    <script src="../../js/d3/d3-dispatch.min.js?1798172148" defer></script>
+    <script src="../../js/d3/d3-drag.min.js?1798172148" defer></script>
+    <script src="../../js/d3/d3-ease.min.js?1798172148" defer></script>
+    <script src="../../js/d3/d3-interpolate.min.js?1798172148" defer></script>
+    <script src="../../js/d3/d3-selection.min.js?1798172148" defer></script>
+    <script src="../../js/d3/d3-timer.min.js?1798172148" defer></script>
+    <script src="../../js/d3/d3-transition.min.js?1798172148" defer></script>
+    <script src="../../js/d3/d3-zoom.min.js?1798172148" defer></script>
+    <script src="../../js/mermaid/mermaid.min.js?1798172148" defer></script>
     <script>
       window.relearn.themeUseMermaid = JSON.parse("{}");
     </script>
-    <script src="../../js/clipboard/clipboard.min.js?1795484285" defer></script>
-    <script src="../../js/perfect-scrollbar/perfect-scrollbar.min.js?1795484285" defer></script>
-    <script src="../../js/theme.min.js?1795484285" defer></script>
+    <script src="../../js/clipboard/clipboard.min.js?1798172148" defer></script>
+    <script src="../../js/perfect-scrollbar/perfect-scrollbar.min.js?1798172148" defer></script>
+    <script src="../../js/theme.min.js?1798172148" defer></script>
   </body>
 </html>
