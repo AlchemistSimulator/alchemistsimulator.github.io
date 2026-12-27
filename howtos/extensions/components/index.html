@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.170.1">
+    <meta name="generator" content="Relearn 8.2.0">
+    <meta name="description" content="How to add new actions, conditions, exporters, and other loadable components">
+    <meta name="author" content="Danilo Pianini">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Write custom model components :: Documentation for the Alchemist Simulator">
+    <meta name="twitter:description" content="How to add new actions, conditions, exporters, and other loadable components">
+    <meta property="og:url" content="https://alchemistsimulator.github.io/howtos/extensions/components/index.html">
+    <meta property="og:site_name" content="Documentation for the Alchemist Simulator">
+    <meta property="og:title" content="Write custom model components :: Documentation for the Alchemist Simulator">
+    <meta property="og:description" content="How to add new actions, conditions, exporters, and other loadable components">
+    <meta property="og:locale" content="en">
+    <meta property="og:type" content="website">
+    <meta itemprop="name" content="Write custom model components :: Documentation for the Alchemist Simulator">
+    <meta itemprop="description" content="How to add new actions, conditions, exporters, and other loadable components">
+    <meta itemprop="wordCount" content="956">
+    <meta itemprop="keywords" content="Extension,Custom,Action,Condition,Exporter,Extractor,Class Loading,Yaml,Kotlin Dsl">
+    <title>Write custom model components :: Documentation for the Alchemist Simulator</title>
+    <link href="../../../howtos/extensions/components/index.xml" rel="alternate" type="application/rss+xml" title="Write custom model components :: Documentation for the Alchemist Simulator">
+    <link href="../../../images/logo.svg?1798305588" rel="icon" type="image/svg+xml">
+    <link href="../../../css/auto-complete/auto-complete.min.css?1798305588" rel="stylesheet">
+    <script src="../../../js/auto-complete/auto-complete.min.js?1798305588" defer></script>
+    <script src="../../../js/search-lunr.min.js?1798305588" defer></script>
+    <script src="../../../js/search.min.js?1798305588" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../../../searchindex.en.js?1798305588";
+    </script>
+    <script src="../../../js/lunr/lunr.min.js?1798305588" defer></script>
+    <script src="../../../js/lunr/lunr.stemmer.support.min.js?1798305588" defer></script>
+    <script src="../../../js/lunr/lunr.multi.min.js?1798305588" defer></script>
+    <script src="../../../js/lunr/lunr.en.min.js?1798305588" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../../../fonts/fontawesome/css/fontawesome-all.min.css?1798305588" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../../fonts/fontawesome/css/fontawesome-all.min.css?1798305588" rel="stylesheet"></noscript>
+    <link href="../../../css/perfect-scrollbar/perfect-scrollbar.min.css?1798305588" rel="stylesheet">
+    <link href="../../../css/theme.min.css?1798305588" rel="stylesheet">
+    <link href="../../../css/format-html.min.css?1798305588" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = `.min`;
+      window.relearn.path='\/howtos\/extensions\/components\/index.html';
+      window.relearn.relBasePath='..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..';
+      window.relearn.absBaseUri='https:\/\/alchemistsimulator.github.io';
+      window.relearn.disableAnchorCopy=false;
+      window.relearn.disableAnchorScrolling=false;
+      window.relearn.disableInlineCopyToClipboard=false;
+      window.relearn.enableBlockCodeWrap=true;
+      // legal
+      window.relearn.getItem = (s,n) => {return s.getItem(n)};
+      window.relearn.setItem = (s,n,v) => {return s.setItem(n,v)};
+      window.relearn.removeItem = (s,n) => {return s.removeItem(n)};
+      // translations
+      window.T_Copy_to_clipboard = `Copy to clipboard`;
+      window.T_Copied_to_clipboard = `Copied to clipboard!`;
+      window.T_Copy_link_to_clipboard = `Copy link to clipboard`;
+      window.T_Link_copied_to_clipboard = `Copied link to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      // variant stuff
+      window.relearn.themevariants = [ 'relearn' ];
+      window.relearn.customvariantname = "my-custom-variant";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.relearn.setItem(window.localStorage, window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.relearn.getItem(window.localStorage, window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.relearn.getItem(window.localStorage, window.relearn.absBaseUri + "/variant") ?? "";
+        if( variant == window.relearn.customvariantname ){
+        }else if( !variant || !window.relearn.themevariants.includes(variant) ){
+          variant = window.relearn.themevariants[0];
+          window.relearn.setItem(window.localStorage, window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script><script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+<script src="../../../citations.js"></script>
+
+  </head>
+  <body class="mobile-support html" data-url="../../../howtos/extensions/components/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar">
+        <div class="topbar-wrapper">
+          <div class="topbar-sidebar-divider"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle link noborder notitle interactive"><button onclick="toggleNav()" type="button"title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button"title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-list-alt"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#use-the-component-in-a-simulation">Use the component in a simulation</a>
+      <ul>
+        <li><a href="#from-yaml">From YAML</a></li>
+        <li><a href="#from-the-kotlin-dsl">From the Kotlin DSL</a></li>
+      </ul>
+    </li>
+    <li><a href="#start-from-the-closest-base-class">Start from the closest base class</a>
+      <ul>
+        <li><a href="#actions">Actions</a></li>
+        <li><a href="#conditions">Conditions</a></li>
+        <li><a href="#cloning">Cloning</a></li>
+      </ul>
+    </li>
+    <li><a href="#contribute-a-component-to-alchemist">Contribute a component to Alchemist</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../index.html"><span itemprop="name">The Alchemist Simulator</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../howtos/index.html"><span itemprop="name">How-to Guides</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../howtos/extensions/index.html"><span itemprop="name">Extending Alchemist</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Write custom model components</span><meta itemprop="position" content="4"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-edit" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle link noborder notitle interactive"><a href="https://github.com/AlchemistSimulator/Alchemist/edit/master/site/content/howtos/extensions/components/_index.md" rel="external" title="Edit (CTRL+ALT+w)"><i class="fa-fw fas fa-pen"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-prev" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle link noborder notitle interactive"><a href="../../../howtos/extensions/index.html" title="Extending Alchemist (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle link noborder notitle interactive"><a href="../../../howtos/extensions/incarnation/index.html" title="Write a new incarnation (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button"title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable howtos" tabindex="-1">
+        <div class="flex-block-wrapper">
+<article class="default">
+  <header class="headline">
+<div class="R-taxonomy taxonomy-tags cstyle tags" title="Tags" style="--VARIABLE-TAGS-BG-color: var(--INTERNAL-TAG-BG-color);">
+  <i class="fa-fw fas fa-layer-group"></i>
+  <ul>
+    <li><a class="term-link" href="../../../tags/action/index.html">Action</a></li>
+    <li><a class="term-link" href="../../../tags/class-loading/index.html">Class Loading</a></li>
+    <li><a class="term-link" href="../../../tags/condition/index.html">Condition</a></li>
+    <li><a class="term-link" href="../../../tags/custom/index.html">Custom</a></li>
+    <li><a class="term-link" href="../../../tags/exporter/index.html">Exporter</a></li>
+    <li><a class="term-link" href="../../../tags/extension/index.html">Extension</a></li>
+    <li><a class="term-link" href="../../../tags/extractor/index.html">Extractor</a></li>
+    <li><a class="term-link" href="../../../tags/kotlin-dsl/index.html">Kotlin Dsl</a></li>
+    <li><a class="term-link" href="../../../tags/yaml/index.html">Yaml</a></li>
+  </ul>
+</div>
+  </header>
+
+<h1 id="write-custom-model-components">Write custom model components</h1>
+
+<p>Most of what can be used in a simulation file, written in YAML or with the Kotlin DSL,
+is a class implementing an Alchemist interface:
+actions, conditions, time distributions, deployments, layers, network models, terminators, monitors, exporters,
+extractors, and so on.
+Adding a new one takes three steps:</p>
+<ol>
+<li>find the interface to implement:
+the <a href="../../../reference/yaml/index.html">YAML reference</a> states which one is expected for each section of the simulation file;</li>
+<li>write a <strong>concrete</strong> class implementing it;</li>
+<li>make sure the class is in the classpath when the simulation is launched.</li>
+</ol>
+<p>No registration is needed, and the same class can be used from both YAML and Kotlin.</p>
+<h2 id="use-the-component-in-a-simulation">Use the component in a simulation</h2>
+<p>The two following simulations are equivalent.
+They configure the same exporter and extractors, first in YAML, then with the Kotlin DSL:</p>
+
+<script>
+
+
+function onClick(element) {
+    var content = $(element).parent().find(".expand-content");
+    var chevron = $(element).find(".fas");
+    if (content.css("display") === "none") {
+        chevron.removeClass("fa-chevron-right");
+        chevron.addClass("fa-chevron-down");
+        content.slideDown(100);
+    } else {
+        chevron.removeClass("fa-chevron-down");
+        chevron.addClass("fa-chevron-right");
+        content.slideUp(100);
+    }
+}
+</script>
+<div class="expand">
+    <a class="expand-label" onclick="onClick(this)"> 
+        <span class="fas fa-chevron-right"></span>
+        <strong>Click to show / hide code</strong>
+    </a>
+    <div class="expand-content" style="display: none;"><div class="highlight"><pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ff6ac1">incarnation</span>: protelis
+</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">export</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#ff6ac1">type</span>: CSVExporter
+</span></span><span style="display:flex;"><span>    <span style="color:#ff6ac1">parameters</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#ff6ac1">fileNameRoot</span>: <span style="color:#5af78e">&#34;test_export_interval&#34;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#ff6ac1">interval</span>: <span style="color:#ff9f43">3.0</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff6ac1">data</span>:
+</span></span><span style="display:flex;"><span>      - time
+</span></span><span style="display:flex;"><span>      - <span style="color:#ff6ac1">molecule</span>: <span style="color:#5af78e">&#34;default_module:default_program&#34;</span>
+</span></span></code></pre></div></div>
+</div>
+
+<script>
+
+
+function onClick(element) {
+    var content = $(element).parent().find(".expand-content");
+    var chevron = $(element).find(".fas");
+    if (content.css("display") === "none") {
+        chevron.removeClass("fa-chevron-right");
+        chevron.addClass("fa-chevron-down");
+        content.slideDown(100);
+    } else {
+        chevron.removeClass("fa-chevron-down");
+        chevron.addClass("fa-chevron-right");
+        content.slideUp(100);
+    }
+}
+</script>
+<div class="expand">
+    <a class="expand-label" onclick="onClick(this)"> 
+        <span class="fas fa-chevron-right"></span>
+        <strong>Click to show / hide code</strong>
+    </a>
+    <div class="expand-content" style="display: none;"><div class="highlight"><pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#78787e">/*
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * Copyright (C) 2010-2026, Danilo Pianini and contributors
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * listed, for each module, in the respective subproject&#39;s build.gradle.kts file.
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> *
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * This file is part of Alchemist, and is distributed under the terms of the
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * GNU General Public License, with a linking exception,
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * as described in the file LICENSE in the Alchemist distribution&#39;s top directory.
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> */</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">package</span> dsl.kts
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">import</span> it.unibo.alchemist.boundary.kotlindsl.simulation
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>simulation(ProtelisIncarnation()) {
+</span></span><span style="display:flex;"><span>    exportWith(CSVExporter(<span style="color:#5af78e">&#34;test_export_interval&#34;</span>, <span style="color:#ff9f43">3.0</span>)) {
+</span></span><span style="display:flex;"><span>        - <span style="color:#ff6ac1">it</span>.unibo.alchemist.boundary.extractors.Time()
+</span></span><span style="display:flex;"><span>        - moleculeReader(
+</span></span><span style="display:flex;"><span>            <span style="color:#5af78e">&#34;default_module:default_program&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#ff6ac1">null</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f3f99d">CommonFilters</span>.<span style="color:#f3f99d">NOFILTER</span>.filteringPolicy,
+</span></span><span style="display:flex;"><span>            emptyList(),
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div></div>
+</div>
+<h3 id="from-yaml">From YAML</h3>
+<p>Components are referred to by name, and they are discovered by scanning the classpath.
+How names get resolved and how constructor parameters are provided is described in the reference of the
+<a href="../../../reference/yaml/index.html#arbitrary-class-loading-system">arbitrary class loading system</a>.</p>
+
+<details open class=" box cstyle notices warning">
+  <summary class="box-label" tabindex="-1">
+    <i class="fa-fw fas fa-exclamation-triangle"></i> 
+    Simple names must be unique
+  </summary>
+  <div class="box-content">
+<p>Classes in <code>it.unibo.alchemist</code> and its subpackages can be referred to by their simple name.
+If two implementations of the same interface share the same simple name, using it causes a loading failure,
+and the qualified name must be used instead.
+Classes in any other package must always be referred to by their qualified name.</p>
+  </div>
+</details>
+<h3 id="from-the-kotlin-dsl">From the Kotlin DSL</h3>
+<p>In the <a href="../../../reference/kotlin-dsl/index.html">Kotlin DSL</a>, components are regular Kotlin objects: import the class,
+unless its package is among those imported by default, and call its constructor.</p>
+<p>Components distributed with Alchemist also have <a href="../../../reference/kotlin-dsl/index.html#building-components">contextual builders</a>.
+In the example above, <code>moleculeReader(...)</code> builds a
+<a href="../../../reference/kdoc/alchemist/it.unibo.alchemist.boundary.extractors/-molecule-reader/"><code>MoleculeReader</code></a> without explicitly passing the incarnation.</p>
+<h2 id="start-from-the-closest-base-class">Start from the closest base class</h2>
+<p>Implementing the interface directly is rarely the best option, as base classes take care of the shared behavior.
+They live in the same package as the default implementations: for instance,
+<a href="../../../reference/kdoc/alchemist/it.unibo.alchemist.model.actions/"><code>it.unibo.alchemist.model.actions</code></a> for actions,
+<a href="../../../reference/kdoc/alchemist/it.unibo.alchemist.model.conditions/"><code>it.unibo.alchemist.model.conditions</code></a> for conditions,
+<a href="../../../reference/kdoc/alchemist/it.unibo.alchemist.boundary.exporters/"><code>it.unibo.alchemist.boundary.exporters</code></a> for exporters, and
+<a href="../../../reference/kdoc/alchemist/it.unibo.alchemist.boundary.extractors/"><code>it.unibo.alchemist.boundary.extractors</code></a> for extractors.</p>
+<h3 id="actions">Actions</h3>
+<p>Actions that operate on the node hosting them should extend
+<a href="../../../reference/kdoc/alchemist/it.unibo.alchemist.model.actions/-abstract-local-action/"><code>AbstractLocalAction</code></a>,
+or one of its more specific subclasses.
+For instance, this action changes the concentration of a molecule:</p>
+
+<script>
+
+
+function onClick(element) {
+    var content = $(element).parent().find(".expand-content");
+    var chevron = $(element).find(".fas");
+    if (content.css("display") === "none") {
+        chevron.removeClass("fa-chevron-right");
+        chevron.addClass("fa-chevron-down");
+        content.slideDown(100);
+    } else {
+        chevron.removeClass("fa-chevron-down");
+        chevron.addClass("fa-chevron-right");
+        content.slideUp(100);
+    }
+}
+</script>
+<div class="expand">
+    <a class="expand-label" onclick="onClick(this)"> 
+        <span class="fas fa-chevron-right"></span>
+        <strong>Click to show / hide code</strong>
+    </a>
+    <div class="expand-content" style="display: none;"><div class="highlight"><pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#78787e">/*
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * Copyright (C) 2010-2026, Danilo Pianini and contributors
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * listed, for each module, in the respective subproject&#39;s build.gradle.kts file.
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> *
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * This file is part of Alchemist, and is distributed under the terms of the
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * GNU General Public License, with a linking exception,
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * as described in the file LICENSE in the Alchemist distribution&#39;s top directory.
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> */</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">package</span> it.unibo.alchemist.model.actions
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">import</span> it.unibo.alchemist.model.Molecule
+</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">import</span> it.unibo.alchemist.model.NodeReaction
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#78787e">/**
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * Sets the concentration of [molecule] in the node owning this action to [value].
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> *
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * @param T concentration type
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> */</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">class</span> <span style="color:#f3f99d">SetLocalMoleculeConcentration</span>&lt;T&gt;(reaction: NodeReaction&lt;T&gt;, molecule: Molecule, <span style="color:#ff6ac1">private</span> <span style="color:#ff6ac1">val</span> value: T) :
+</span></span><span style="display:flex;"><span>    AbstractActionOnSingleMolecule&lt;T&gt;(reaction, molecule) {
+</span></span><span style="display:flex;"><span>    <span style="color:#ff6ac1">override</span> <span style="color:#ff6ac1">fun</span> <span style="color:#57c7ff">cloneOnNodeReaction</span>(newReaction: NodeReaction&lt;T&gt;): SetLocalMoleculeConcentration&lt;T&gt; =
+</span></span><span style="display:flex;"><span>        SetLocalMoleculeConcentration(newReaction, molecule, <span style="color:#ff6ac1">value</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff6ac1">override</span> <span style="color:#ff6ac1">fun</span> <span style="color:#57c7ff">execute</span>() = targetNode.<span style="color:#ff6ac1">set</span>(molecule, <span style="color:#ff6ac1">value</span>)
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div></div>
+</div>
+<h3 id="conditions">Conditions</h3>
+<p>Conditions that depend on the node hosting them should extend
+<a href="../../../reference/kdoc/alchemist/it.unibo.alchemist.model.conditions/-abstract-local-condition/"><code>AbstractLocalCondition</code></a>.
+Conditions are <em>reactive</em>: rather than being evaluated on demand,
+they derive their validity from the observable state of the model, so that the engine knows when it changes.
+For instance, this condition is valid when a molecule has a given concentration:</p>
+
+<script>
+
+
+function onClick(element) {
+    var content = $(element).parent().find(".expand-content");
+    var chevron = $(element).find(".fas");
+    if (content.css("display") === "none") {
+        chevron.removeClass("fa-chevron-right");
+        chevron.addClass("fa-chevron-down");
+        content.slideDown(100);
+    } else {
+        chevron.removeClass("fa-chevron-down");
+        chevron.addClass("fa-chevron-right");
+        content.slideUp(100);
+    }
+}
+</script>
+<div class="expand">
+    <a class="expand-label" onclick="onClick(this)"> 
+        <span class="fas fa-chevron-right"></span>
+        <strong>Click to show / hide code</strong>
+    </a>
+    <div class="expand-content" style="display: none;"><div class="highlight"><pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#78787e">/*
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * Copyright (C) 2010-2026, Danilo Pianini and contributors
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * listed, for each module, in the respective subproject&#39;s build.gradle.kts file.
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> *
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * This file is part of Alchemist, and is distributed under the terms of the
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * GNU General Public License, with a linking exception,
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * as described in the file LICENSE in the Alchemist distribution&#39;s top directory.
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> */</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">package</span> it.unibo.alchemist.model.conditions
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">import</span> it.unibo.alchemist.model.Molecule
+</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">import</span> it.unibo.alchemist.model.NodeReaction
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#78787e">/**
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * Valid when the concentration of [molecule] in the node equals [value].
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> *
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * @param T concentration type
+</span></span></span><span style="display:flex;"><span><span style="color:#78787e"> */</span>
+</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">class</span> <span style="color:#f3f99d">MoleculeHasConcentration</span>&lt;T&gt;(reaction: NodeReaction&lt;T&gt;, <span style="color:#ff6ac1">private</span> <span style="color:#ff6ac1">val</span> molecule: Molecule, <span style="color:#ff6ac1">private</span> <span style="color:#ff6ac1">val</span> value: T) :
+</span></span><span style="display:flex;"><span>    AbstractLocalCondition&lt;T&gt;(reaction) {
+</span></span><span style="display:flex;"><span>    <span style="color:#ff6ac1">init</span> {
+</span></span><span style="display:flex;"><span>        setValidity(
+</span></span><span style="display:flex;"><span>            targetNode.concentrationOf(molecule).map {
+</span></span><span style="display:flex;"><span>                <span style="color:#ff6ac1">it</span>.fold({ <span style="color:#ff6ac1">false</span> }) { current <span style="color:#ff6ac1">-&gt;</span> current <span style="color:#ff6ac1">==</span> <span style="color:#ff6ac1">value</span> }
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff6ac1">override</span> <span style="color:#ff6ac1">fun</span> <span style="color:#57c7ff">cloneOnNodeReaction</span>(newReaction: NodeReaction&lt;T&gt;): MoleculeHasConcentration&lt;T&gt; =
+</span></span><span style="display:flex;"><span>        MoleculeHasConcentration(newReaction, molecule, <span style="color:#ff6ac1">value</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ff6ac1">override</span> <span style="color:#ff6ac1">fun</span> <span style="color:#57c7ff">toString</span>(): String = <span style="color:#5af78e">&#34;</span><span style="color:#5af78e">$molecule</span><span style="color:#5af78e">=</span><span style="color:#5af78e">$value</span><span style="color:#5af78e">?[</span><span style="color:#5af78e">${isValid.current}</span><span style="color:#5af78e">]&#34;</span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div></div>
+</div>
+<p><a href="../../../explanation/metamodel/reaction-scheduling/index.html">Reaction Scheduling and Ownership</a> explains how validity affects scheduling.</p>
+<h3 id="cloning">Cloning</h3>
+<p>Actions and conditions must be able to create an equivalent copy of themselves for another reaction,
+which happens, for instance, when a node is cloned.
+The copy must refer to the <em>new</em> reaction and to its host, never to the original ones.</p>
+<h2 id="contribute-a-component-to-alchemist">Contribute a component to Alchemist</h2>
+<ul>
+<li>Place the class in the module that already provides what it depends on.
+Components that only rely on the general model belong to <code>alchemist-implementationbase</code>,
+those that depend on a specific concentration type belong to the corresponding incarnation.</li>
+<li>Use the same package as the default implementations of the same interface, and a simple name that is not in use.</li>
+<li>Make sure that the build file of the module includes <code>ksp(alchemist(&quot;factories-generator&quot;))</code> among its dependencies,
+so that the contextual builders for the Kotlin DSL get generated.
+They are created for public, concrete classes with a public constructor that takes at least one entity
+available from the context.</li>
+<li>Include tests that load the component from both a YAML and a Kotlin DSL simulation file.</li>
+<li>Follow the <a href="../../../howtos/development/contributions/index.html">developer&rsquo;s guide</a>.</li>
+</ul>
+
+  <footer class="footline">
+  </footer>
+</article>
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <div id="R-header" class="default-animation">
+<div style="white-space: nowrap;">
+    <div style="max-width: 100%; display: inline-block; ">
+        <img alt="The Alchemist Logo" src="../../../images/logo.svg"/>
+    </div>
+</div>
+
+        </div>
+        <search><form action="../../../search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks">
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-url="../../../index.html"><a class="padding" href="../../../index.html"><i class="fa-fw fas fa-home"></i> Home</a></li>
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-url="../../../tutorials/index.html"><a class="padding" href="../../../tutorials/index.html"><b>1. </b>Tutorials<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-e1e8c1e70c5500b49e8dda2dc550651a" class="collapsible-menu"></ul></li>
+            <li class="parent " data-nav-url="../../../howtos/index.html"><a class="padding" href="../../../howtos/index.html"><b>2. </b>How-to Guides<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-435cd60099784c14f4922700a72c8414" class="collapsible-menu">
+            <li class="alwaysopen " data-nav-url="../../../howtos/preparation/index.html"><a class="padding" href="../../../howtos/preparation/index.html">Preparation<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-05a7aa1e02f595a8515eaf5fddae49d0" class="collapsible-menu"></ul></li>
+            <li class="alwaysopen " data-nav-url="../../../howtos/simulation/index.html"><a class="padding" href="../../../howtos/simulation/index.html">Simulation<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-a26b953c6b48aca0d7178891b0b41a46" class="collapsible-menu"></ul></li>
+            <li class="alwaysopen " data-nav-url="../../../howtos/execution/index.html"><a class="padding" href="../../../howtos/execution/index.html">Execution<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-ff11bb46a92f6091b030f80327596d4a" class="collapsible-menu"></ul></li>
+            <li class="alwaysopen " data-nav-url="../../../howtos/workarounds/index.html"><a class="padding" href="../../../howtos/workarounds/index.html">Workarounds<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-e1fafaded981bb0df925dfa0fed664e6" class="collapsible-menu"></ul></li>
+            <li class="parent alwaysopen " data-nav-url="../../../howtos/extensions/index.html"><a class="padding" href="../../../howtos/extensions/index.html">Extending Alchemist<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-c431ab001ab1f98dbcd8ad02f034c17d" class="collapsible-menu">
+            <li class="active " data-nav-url="../../../howtos/extensions/components/index.html"><a class="padding" href="../../../howtos/extensions/components/index.html">Write custom model components<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-url="../../../howtos/extensions/incarnation/index.html"><a class="padding" href="../../../howtos/extensions/incarnation/index.html">Write a new incarnation<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
+            <li class="alwaysopen " data-nav-url="../../../howtos/development/index.html"><a class="padding" href="../../../howtos/development/index.html">Developing Alchemist<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-ba2020dc75d296655a8215407d2652ae" class="collapsible-menu"></ul></li>
+            <li class="alwaysopen " data-nav-url="../../../howtos/migration/index.html"><a class="padding" href="../../../howtos/migration/index.html">Migration<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-da16353d90f78ef40426dec09666d630" class="collapsible-menu"></ul></li></ul></li>
+            <li class="" data-nav-url="../../../explanation/index.html"><a class="padding" href="../../../explanation/index.html"><b>3. </b>Explanation<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-547d30965b8467ddcbfa08ec6013372a" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-url="../../../reference/index.html"><a class="padding" href="../../../reference/index.html"><b>4. </b>Reference<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-66002f201bef818664bb81aa67490c58" class="collapsible-menu"></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts">
+          <div class="nav-title padding">More</div>
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-url="https://github.com/AlchemistSimulator/Alchemist"><a class="padding" href="https://github.com/AlchemistSimulator/Alchemist" rel="external"><i class='fab fa-fw fa-github'></i> GitHub repo<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-url="https://youtube.com/@alchemistsimulator"><a class="padding" href="https://youtube.com/@alchemistsimulator" rel="external"><i class='fab fa-youtube'></i> YouTube channel<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-url="../../../showcase/"><a class="padding" href="../../../showcase/"><i class='fas fa-fw fa-camera'></i> Use cases<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-url="../../../license/"><a class="padding" href="../../../license/"><i class='fas fa-balance-scale'></i> License<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-url="../../../tags/"><a class="padding" href="../../../tags/"><i class='fas fa-fw fa-tags'></i> Tags<i class="fa-fw fas fa-check read-icon"></i></a></li>
+          </ul>
+        </div>
+        <div id="R-footer-margin"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols">
+          <ul class="">
+            <li class="R-historyclearer">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-history"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <button>Clear History</button>
+                </div>
+                <div class="clear"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer"><div class="padding">
+    <div><strong>Alchemist Simulator 51.0.0</strong></div>
+    <br>
+    <a
+        class="github-button"
+        href="https://github.com/AlchemistSimulator/Alchemist/releases/latest/"
+        data-icon="octicon-cloud-download" aria-label="Download Alchemist-full on GitHub"
+    >
+    Download
+    </a>
+    <a
+        class="github-button"
+        href="https://github.com/AlchemistSimulator/Alchemist"
+        data-icon="octicon-star"
+        data-show-count="true"
+        aria-label="Star McShelby/hugo-theme-relearn on GitHub"
+    >
+    Star
+    </a>
+    <a
+        class="github-button"
+        href="https://github.com/AlchemistSimulator/Alchemist/fork"
+        data-icon="octicon-repo-forked"
+        data-show-count="true"
+        aria-label="Fork McShelby/hugo-theme-relearn on GitHub"
+    >
+    Fork
+    </a>
+    <p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn"><span class="fas fa-heart"></span></a> by <a href="https://gohugo.io/">Hugo</a></p>
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+</div></div>
+      </div>
+    </aside>
+    <script src="../../../js/js-yaml/js-yaml.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-color.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-dispatch.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-drag.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-ease.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-interpolate.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-selection.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-timer.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-transition.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-zoom.min.js?1798305588" defer></script>
+    <script src="../../../js/mermaid/mermaid.min.js?1798305588" defer></script>
+    <script>
+      window.relearn.themeUseMermaid = JSON.parse("{}");
+    </script>
+    <script src="../../../js/clipboard/clipboard.min.js?1798305588" defer></script>
+    <script src="../../../js/perfect-scrollbar/perfect-scrollbar.min.js?1798305588" defer></script>
+    <script src="../../../js/theme.min.js?1798305588" defer></script>
+  </body>
+</html>

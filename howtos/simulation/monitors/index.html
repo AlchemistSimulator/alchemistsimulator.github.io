@@ -18,31 +18,31 @@
     <meta property="og:type" content="website">
     <meta itemprop="name" content="Monitoring Simulations through Custom Output Monitors :: Documentation for the Alchemist Simulator">
     <meta itemprop="description" content="Create custom monitors to track simulation progression and interact with standard hooks.">
-    <meta itemprop="wordCount" content="73">
+    <meta itemprop="wordCount" content="257">
     <meta itemprop="keywords" content="Monitors,Simulation Monitoring,Output Monitors">
     <title>Monitoring Simulations through Custom Output Monitors :: Documentation for the Alchemist Simulator</title>
     <link href="../../../howtos/simulation/monitors/index.xml" rel="alternate" type="application/rss+xml" title="Monitoring Simulations through Custom Output Monitors :: Documentation for the Alchemist Simulator">
-    <link href="../../../images/logo.svg?1798172148" rel="icon" type="image/svg+xml">
-    <link href="../../../css/auto-complete/auto-complete.min.css?1798172148" rel="stylesheet">
-    <script src="../../../js/auto-complete/auto-complete.min.js?1798172148" defer></script>
-    <script src="../../../js/search-lunr.min.js?1798172148" defer></script>
-    <script src="../../../js/search.min.js?1798172148" defer></script>
+    <link href="../../../images/logo.svg?1798305588" rel="icon" type="image/svg+xml">
+    <link href="../../../css/auto-complete/auto-complete.min.css?1798305588" rel="stylesheet">
+    <script src="../../../js/auto-complete/auto-complete.min.js?1798305588" defer></script>
+    <script src="../../../js/search-lunr.min.js?1798305588" defer></script>
+    <script src="../../../js/search.min.js?1798305588" defer></script>
     <script>
       window.relearn = window.relearn || {};
-      window.relearn.index_js_url="../../../searchindex.en.js?1798172148";
+      window.relearn.index_js_url="../../../searchindex.en.js?1798305588";
     </script>
-    <script src="../../../js/lunr/lunr.min.js?1798172148" defer></script>
-    <script src="../../../js/lunr/lunr.stemmer.support.min.js?1798172148" defer></script>
-    <script src="../../../js/lunr/lunr.multi.min.js?1798172148" defer></script>
-    <script src="../../../js/lunr/lunr.en.min.js?1798172148" defer></script>
+    <script src="../../../js/lunr/lunr.min.js?1798305588" defer></script>
+    <script src="../../../js/lunr/lunr.stemmer.support.min.js?1798305588" defer></script>
+    <script src="../../../js/lunr/lunr.multi.min.js?1798305588" defer></script>
+    <script src="../../../js/lunr/lunr.en.min.js?1798305588" defer></script>
     <script>
       window.relearn = window.relearn || {};
       window.relearn.contentLangs=['en'];
     </script>
-    <link href="../../../fonts/fontawesome/css/fontawesome-all.min.css?1798172148" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../../fonts/fontawesome/css/fontawesome-all.min.css?1798172148" rel="stylesheet"></noscript>
-    <link href="../../../css/perfect-scrollbar/perfect-scrollbar.min.css?1798172148" rel="stylesheet">
-    <link href="../../../css/theme.min.css?1798172148" rel="stylesheet">
-    <link href="../../../css/format-html.min.css?1798172148" rel="stylesheet" id="R-format-style">
+    <link href="../../../fonts/fontawesome/css/fontawesome-all.min.css?1798305588" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../../fonts/fontawesome/css/fontawesome-all.min.css?1798305588" rel="stylesheet"></noscript>
+    <link href="../../../css/perfect-scrollbar/perfect-scrollbar.min.css?1798305588" rel="stylesheet">
+    <link href="../../../css/theme.min.css?1798305588" rel="stylesheet">
+    <link href="../../../css/format-html.min.css?1798305588" rel="stylesheet" id="R-format-style">
     <script>
       window.relearn = window.relearn || {};
       // configuration
@@ -161,23 +161,111 @@
 <p>In Alchemist, custom monitors provide a flexible way to observe the progression of simulations and respond to standard hooks. To set up a custom monitor, follow the steps below:</p>
 <ol>
 <li>
-<p><strong>Extend the OutputMonitor Class:</strong>
-Create a new class extending the <a href="../../../reference/kdoc/alchemist/it.unibo.alchemist.boundary/-output-monitor/"><code>OutputMonitor</code></a> class.</p>
-<div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#ff6ac1">package</span> it.unibo.foo
-</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">import</span> it.unibo.alchemist.model.boundary.OutputMonitor
-</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">import</span> it.unibo.alchemist.model.interfaces.Position
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">class</span> <span style="color:#f3f99d">FooMonitor</span>&lt;T, P : Position&lt;P&gt;&gt; : OutputMonitor&lt;T, P&gt;()</span></span></code></pre></div>
+<p><strong>Implement the OutputMonitor interface:</strong>
+Create a new class implementing <a href="../../../reference/kdoc/alchemist/it.unibo.alchemist.boundary/-output-monitor/"><code>OutputMonitor</code></a>,
+and override the methods corresponding to the events of interest.
+All of them are optional.
+For instance, this monitor keeps track of whether the simulation has been initialized and whether it has finished:</p>
+
+   <script>
+   
+   
+   function onClick(element) {
+       var content = $(element).parent().find(".expand-content");
+       var chevron = $(element).find(".fas");
+       if (content.css("display") === "none") {
+           chevron.removeClass("fa-chevron-right");
+           chevron.addClass("fa-chevron-down");
+           content.slideDown(100);
+       } else {
+           chevron.removeClass("fa-chevron-down");
+           chevron.addClass("fa-chevron-right");
+           content.slideUp(100);
+       }
+   }
+   </script>
+   <div class="expand">
+       <a class="expand-label" onclick="onClick(this)"> 
+           <span class="fas fa-chevron-right"></span>
+           <strong>Click to show / hide code</strong>
+       </a>
+       <div class="expand-content" style="display: none;"><div class="highlight"><pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#78787e">/*
+   </span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * Copyright (C) 2010-2023, Danilo Pianini and contributors
+   </span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * listed, for each module, in the respective subproject&#39;s build.gradle.kts file.
+   </span></span></span><span style="display:flex;"><span><span style="color:#78787e"> *
+   </span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * This file is part of Alchemist, and is distributed under the terms of the
+   </span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * GNU General Public License, with a linking exception,
+   </span></span></span><span style="display:flex;"><span><span style="color:#78787e"> * as described in the file LICENSE in the Alchemist distribution&#39;s top directory.
+   </span></span></span><span style="display:flex;"><span><span style="color:#78787e"> */</span>
+   </span></span><span style="display:flex;"><span>
+   </span></span><span style="display:flex;"><span><span style="color:#ff6ac1">package</span> another.location
+   </span></span><span style="display:flex;"><span>
+   </span></span><span style="display:flex;"><span><span style="color:#ff6ac1">import</span> it.unibo.alchemist.boundary.OutputMonitor
+   </span></span><span style="display:flex;"><span><span style="color:#ff6ac1">import</span> it.unibo.alchemist.model.Environment
+   </span></span><span style="display:flex;"><span><span style="color:#ff6ac1">import</span> it.unibo.alchemist.model.Position
+   </span></span><span style="display:flex;"><span><span style="color:#ff6ac1">import</span> it.unibo.alchemist.model.Time
+   </span></span><span style="display:flex;"><span>
+   </span></span><span style="display:flex;"><span><span style="color:#ff6ac1">class</span> <span style="color:#f3f99d">SimpleMonitor</span>&lt;T, P&gt; : OutputMonitor&lt;T, P&gt; <span style="color:#ff6ac1">where</span> P : Position&lt;P&gt; {
+   </span></span><span style="display:flex;"><span>    <span style="color:#ff6ac1">var</span> initialized: Boolean = <span style="color:#ff6ac1">false</span>
+   </span></span><span style="display:flex;"><span>    <span style="color:#ff6ac1">var</span> finished: Boolean = <span style="color:#ff6ac1">false</span>
+   </span></span><span style="display:flex;"><span>
+   </span></span><span style="display:flex;"><span>    <span style="color:#ff6ac1">override</span> <span style="color:#ff6ac1">fun</span> <span style="color:#57c7ff">initialized</span>(environment: Environment&lt;T, P&gt;) {
+   </span></span><span style="display:flex;"><span>        <span style="color:#ff6ac1">super</span>.initialized(environment)
+   </span></span><span style="display:flex;"><span>        initialized = <span style="color:#ff6ac1">true</span>
+   </span></span><span style="display:flex;"><span>    }
+   </span></span><span style="display:flex;"><span>
+   </span></span><span style="display:flex;"><span>    <span style="color:#ff6ac1">override</span> <span style="color:#ff6ac1">fun</span> <span style="color:#57c7ff">finished</span>(environment: Environment&lt;T, P&gt;, time: Time, step: Long) {
+   </span></span><span style="display:flex;"><span>        <span style="color:#ff6ac1">super</span>.finished(environment, time, step)
+   </span></span><span style="display:flex;"><span>        finished = <span style="color:#ff6ac1">true</span>
+   </span></span><span style="display:flex;"><span>    }
+   </span></span><span style="display:flex;"><span>}
+   </span></span></code></pre></div></div>
+   </div>
 </li>
 <li>
-<p><strong>Update Simulation Configuration:</strong>
-Add your custom monitor to the simulation configuration file.</p>
-<div class="highlight wrap-code" dir="auto"><pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ff6ac1">incarnation</span>: protelis
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">monitors</span>:
-</span></span><span style="display:flex;"><span>  - <span style="color:#ff6ac1">type</span>: it.unibo.foo.FooMonitor</span></span></code></pre></div>
+<p><strong>Update the simulation configuration:</strong>
+Add your custom monitor to the simulation configuration file:</p>
+
+   <script>
+   
+   
+   function onClick(element) {
+       var content = $(element).parent().find(".expand-content");
+       var chevron = $(element).find(".fas");
+       if (content.css("display") === "none") {
+           chevron.removeClass("fa-chevron-right");
+           chevron.addClass("fa-chevron-down");
+           content.slideDown(100);
+       } else {
+           chevron.removeClass("fa-chevron-down");
+           chevron.addClass("fa-chevron-right");
+           content.slideUp(100);
+       }
+   }
+   </script>
+   <div class="expand">
+       <a class="expand-label" onclick="onClick(this)"> 
+           <span class="fas fa-chevron-right"></span>
+           <strong>Click to show / hide code</strong>
+       </a>
+       <div class="expand-content" style="display: none;"><div class="highlight"><pre tabindex="0" style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ff6ac1">incarnation</span>: sapere
+   </span></span><span style="display:flex;"><span>
+   </span></span><span style="display:flex;"><span><span style="color:#ff6ac1">environment</span>:
+   </span></span><span style="display:flex;"><span>  <span style="color:#ff6ac1">type</span>: Continuous2DEnvironment
+   </span></span><span style="display:flex;"><span>  <span style="color:#ff6ac1">global-programs</span>:
+   </span></span><span style="display:flex;"><span>    - <span style="color:#ff6ac1">time-distribution</span>:
+   </span></span><span style="display:flex;"><span>        <span style="color:#ff6ac1">type</span>: DiracComb
+   </span></span><span style="display:flex;"><span>        <span style="color:#ff6ac1">parameters</span>: [<span style="color:#ff9f43">1.0</span>]
+   </span></span><span style="display:flex;"><span>      <span style="color:#ff6ac1">type</span>: EnvironmentTestReaction
+   </span></span><span style="display:flex;"><span>
+   </span></span><span style="display:flex;"><span><span style="color:#ff6ac1">monitors</span>:
+   </span></span><span style="display:flex;"><span>  - <span style="color:#ff6ac1">type</span>: another.location.SimpleMonitor
+   </span></span></code></pre></div></div>
+   </div>
+<p>When using the <a href="../../../reference/kotlin-dsl/index.html">Kotlin DSL</a>, call <code>monitor(SimpleMonitor())</code> in the simulation block.</p>
 </li>
 </ol>
+<p><a href="../../../howtos/extensions/components/index.html">Write custom model components</a> explains how custom classes are found and loaded.</p>
 
   <footer class="footline">
   </footer>
@@ -246,7 +334,7 @@ Add your custom monitor to the simulation configuration file.</p>
             <li class="" data-nav-url="../../../howtos/simulation/smartcam/index.html"><a class="padding" href="../../../howtos/simulation/smartcam/index.html">Smart cameras and drones<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
             <li class="alwaysopen " data-nav-url="../../../howtos/execution/index.html"><a class="padding" href="../../../howtos/execution/index.html">Execution<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-ff11bb46a92f6091b030f80327596d4a" class="collapsible-menu"></ul></li>
             <li class="alwaysopen " data-nav-url="../../../howtos/workarounds/index.html"><a class="padding" href="../../../howtos/workarounds/index.html">Workarounds<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-e1fafaded981bb0df925dfa0fed664e6" class="collapsible-menu"></ul></li>
-            <li class="" data-nav-url="../../../howtos/extensions/index.html"><a class="padding" href="../../../howtos/extensions/index.html">Extending Alchemist<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="alwaysopen " data-nav-url="../../../howtos/extensions/index.html"><a class="padding" href="../../../howtos/extensions/index.html">Extending Alchemist<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-c431ab001ab1f98dbcd8ad02f034c17d" class="collapsible-menu"></ul></li>
             <li class="alwaysopen " data-nav-url="../../../howtos/development/index.html"><a class="padding" href="../../../howtos/development/index.html">Developing Alchemist<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-ba2020dc75d296655a8215407d2652ae" class="collapsible-menu"></ul></li>
             <li class="alwaysopen " data-nav-url="../../../howtos/migration/index.html"><a class="padding" href="../../../howtos/migration/index.html">Migration<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-da16353d90f78ef40426dec09666d630" class="collapsible-menu"></ul></li></ul></li>
             <li class="" data-nav-url="../../../explanation/index.html"><a class="padding" href="../../../explanation/index.html"><b>3. </b>Explanation<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-547d30965b8467ddcbfa08ec6013372a" class="collapsible-menu"></ul></li>
@@ -282,7 +370,7 @@ Add your custom monitor to the simulation configuration file.</p>
           </ul>
         </div>
 <div id="R-footer"><div class="padding">
-    <div><strong>Alchemist Simulator 50.0.9</strong></div>
+    <div><strong>Alchemist Simulator 51.0.0</strong></div>
     <br>
     <a
         class="github-button"
@@ -314,22 +402,22 @@ Add your custom monitor to the simulation configuration file.</p>
 </div></div>
       </div>
     </aside>
-    <script src="../../../js/js-yaml/js-yaml.min.js?1798172148" defer></script>
-    <script src="../../../js/d3/d3-color.min.js?1798172148" defer></script>
-    <script src="../../../js/d3/d3-dispatch.min.js?1798172148" defer></script>
-    <script src="../../../js/d3/d3-drag.min.js?1798172148" defer></script>
-    <script src="../../../js/d3/d3-ease.min.js?1798172148" defer></script>
-    <script src="../../../js/d3/d3-interpolate.min.js?1798172148" defer></script>
-    <script src="../../../js/d3/d3-selection.min.js?1798172148" defer></script>
-    <script src="../../../js/d3/d3-timer.min.js?1798172148" defer></script>
-    <script src="../../../js/d3/d3-transition.min.js?1798172148" defer></script>
-    <script src="../../../js/d3/d3-zoom.min.js?1798172148" defer></script>
-    <script src="../../../js/mermaid/mermaid.min.js?1798172148" defer></script>
+    <script src="../../../js/js-yaml/js-yaml.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-color.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-dispatch.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-drag.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-ease.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-interpolate.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-selection.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-timer.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-transition.min.js?1798305588" defer></script>
+    <script src="../../../js/d3/d3-zoom.min.js?1798305588" defer></script>
+    <script src="../../../js/mermaid/mermaid.min.js?1798305588" defer></script>
     <script>
       window.relearn.themeUseMermaid = JSON.parse("{}");
     </script>
-    <script src="../../../js/clipboard/clipboard.min.js?1798172148" defer></script>
-    <script src="../../../js/perfect-scrollbar/perfect-scrollbar.min.js?1798172148" defer></script>
-    <script src="../../../js/theme.min.js?1798172148" defer></script>
+    <script src="../../../js/clipboard/clipboard.min.js?1798305588" defer></script>
+    <script src="../../../js/perfect-scrollbar/perfect-scrollbar.min.js?1798305588" defer></script>
+    <script src="../../../js/theme.min.js?1798305588" defer></script>
   </body>
 </html>
