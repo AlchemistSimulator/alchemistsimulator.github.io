@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+<html id="R-html" lang="en" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <meta name="generator" content="Hugo 0.170.1">
-    <meta name="generator" content="Relearn 8.2.0">
+    <meta name="generator" content="Relearn 9.7.1">
     <meta name="description" content="A (video) guide through the main features of the simulator, as presented at DAIS 2021">
     <meta name="author" content="Danilo Pianini">
     <meta name="twitter:card" content="summary">
@@ -23,99 +23,155 @@
     <meta itemprop="wordCount" content="1867">
     <meta itemprop="keywords" content="Tutorial,Basics,Video,Examples,Deployment,Maps,Indoor,Graph,Export">
     <title>Step-by-step tutorial :: Documentation for the Alchemist Simulator</title>
-    <link href="../../tutorials/basics/index.xml" rel="alternate" type="application/rss+xml" title="Step-by-step tutorial :: Documentation for the Alchemist Simulator">
-    <link href="../../images/logo.svg?1798305588" rel="icon" type="image/svg+xml">
-    <link href="../../css/auto-complete/auto-complete.min.css?1798305588" rel="stylesheet">
-    <script src="../../js/auto-complete/auto-complete.min.js?1798305588" defer></script>
-    <script src="../../js/search-lunr.min.js?1798305588" defer></script>
-    <script src="../../js/search.min.js?1798305588" defer></script>
-    <script>
-      window.relearn = window.relearn || {};
-      window.relearn.index_js_url="../../searchindex.en.js?1798305588";
-    </script>
-    <script src="../../js/lunr/lunr.min.js?1798305588" defer></script>
-    <script src="../../js/lunr/lunr.stemmer.support.min.js?1798305588" defer></script>
-    <script src="../../js/lunr/lunr.multi.min.js?1798305588" defer></script>
-    <script src="../../js/lunr/lunr.en.min.js?1798305588" defer></script>
-    <script>
-      window.relearn = window.relearn || {};
-      window.relearn.contentLangs=['en'];
-    </script>
-    <link href="../../fonts/fontawesome/css/fontawesome-all.min.css?1798305588" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../fonts/fontawesome/css/fontawesome-all.min.css?1798305588" rel="stylesheet"></noscript>
-    <link href="../../css/perfect-scrollbar/perfect-scrollbar.min.css?1798305588" rel="stylesheet">
-    <link href="../../css/theme.min.css?1798305588" rel="stylesheet">
-    <link href="../../css/format-html.min.css?1798305588" rel="stylesheet" id="R-format-style">
-    <script>
-      window.relearn = window.relearn || {};
-      // configuration
-      window.relearn.min = `.min`;
-      window.relearn.path='\/tutorials\/basics\/index.html';
-      window.relearn.relBasePath='..\/..';
-      window.relearn.relBaseUri='..\/..';
-      window.relearn.absBaseUri='https:\/\/alchemistsimulator.github.io';
-      window.relearn.disableAnchorCopy=false;
-      window.relearn.disableAnchorScrolling=false;
-      window.relearn.disableInlineCopyToClipboard=false;
-      window.relearn.enableBlockCodeWrap=true;
-      // legal
-      window.relearn.getItem = (s,n) => {return s.getItem(n)};
-      window.relearn.setItem = (s,n,v) => {return s.setItem(n,v)};
-      window.relearn.removeItem = (s,n) => {return s.removeItem(n)};
-      // translations
-      window.T_Copy_to_clipboard = `Copy to clipboard`;
-      window.T_Copied_to_clipboard = `Copied to clipboard!`;
-      window.T_Copy_link_to_clipboard = `Copy link to clipboard`;
-      window.T_Link_copied_to_clipboard = `Copied link to clipboard!`;
-      window.T_Reset_view = `Reset view`;
-      window.T_View_reset = `View reset!`;
-      window.T_No_results_found = `No results found for "{0}"`;
-      window.T_N_results_found = `{1} results found for "{0}"`;
-      // variant stuff
-      window.relearn.themevariants = [ 'relearn' ];
-      window.relearn.customvariantname = "my-custom-variant";
-      window.relearn.changeVariant = function(variant) {
-        var oldVariant = document.documentElement.dataset.rThemeVariant;
-        window.relearn.setItem(window.localStorage, window.relearn.absBaseUri + "/variant", variant);
-        document.documentElement.dataset.rThemeVariant = variant;
-        if (oldVariant != variant) {
-          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
-          window.relearn.markVariant();
-        }
-      }
-      window.relearn.markVariant = function() {
-        var variant = window.relearn.getItem(window.localStorage, window.relearn.absBaseUri + "/variant");
-        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
-      }
-      window.relearn.initVariant = function() {
-        var variant = window.relearn.getItem(window.localStorage, window.relearn.absBaseUri + "/variant") ?? "";
-        if( variant == window.relearn.customvariantname ){
-        }else if( !variant || !window.relearn.themevariants.includes(variant) ){
-          variant = window.relearn.themevariants[0];
-          window.relearn.setItem(window.localStorage, window.relearn.absBaseUri + "/variant", variant);
-        }
-        document.documentElement.dataset.rThemeVariant = variant;
-      }
-      window.relearn.initVariant();
-      window.relearn.markVariant();
-    </script><script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
+    <link href="../../tutorials/basics/index.xml" rel="alternate" type="application/rss&#43;xml" title="Step-by-step tutorial :: Documentation for the Alchemist Simulator">
+    <link href="../../images/logo.e808677493567a93651d703cbf7ec807b254dafb7a6964dbf35008b330c22147.svg" rel="icon" type="image/svg&#43;xml">
+    <link href="../../css/search.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
+    <script src="../../js/search.en.f2547776b509689e18072533ab4a780993623a3daa1a7088c7b71a1856fd4709.js" defer></script>
+    <script type="application/json" id="R-search-config">{
+      "indexFile": "searchindex.en.min.fa12f7ec0a3314fefacdd3fc217b3813ba2e66deaccd2aca5380490d53d054fc.js"
+    }</script>
+    <link href="../../alchemist/site/themes/hugo-theme-relearn/assets/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet" media="print" class="R-async-style"><noscript><link href="../../alchemist/site/themes/hugo-theme-relearn/assets/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet"></noscript>
+    <link href="../../css/theme.min.f2bafa3e9baf38457e37c5912bd683c77506857a678f34c2a7ba67539512b7fe.css" rel="stylesheet">
+    <link href="../../css/format-html.min.5b730eb25b3f7550a4ac2733bf59455a520720afca4afa085c1ce59c59d31bbe.css" rel="stylesheet" id="R-format-style">
+    <script type="application/json" id="R-theme-config">{
+      "disableInlineCopyToClipboard": false,
+      "enableBlockCodeWrap": true,
+      "path": "/tutorials/basics/index.html",
+      "relBasePath": "../..",
+      "relBaseUri": "../.."
+    }</script>
+    <script src="../../js/theme-head.cab108ba3c11642056a0f9482ff47ef1.min.80bfdb9b0d315c5265b9e1430aa5fcdfdf65ceaaba038862e2702ff7642de83c.js"></script><script src="https://code.jquery.com/jquery-3.6.4.min.js" integrity="sha256-oP6HI9z1XaZNBrJURtCoUT5SUnxFr8s3BzRl+cbzUq8=" crossorigin="anonymous"></script>
 <script src="../../citations.js"></script>
 
   </head>
-  <body class="mobile-support html" data-url="../../tutorials/basics/index.html">
+  <body class="mobile-support html" data-origin="/tutorials/basics/index.html">
+    <a id="R-skiplink" href="#R-main">Skip to main content</a>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation"><div style="white-space: nowrap;">
+    <div style="max-width: 100%; display: inline-block; ">
+        <img alt="The Alchemist Logo" src="../../images/logo.svg"/>
+    </div>
+</div>
+
+        <search><form action="../../search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Open search page" aria-label="Open search page"><i class="fas fa-fw fa-search" aria-hidden="true"></i></button>
+            <input data-search-input name="search-by" class="search-by" type="search" aria-label="Search" placeholder="Search..." title="Search (CTRL+ALT+f)">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search" aria-label="Clear search"><i class="fas fa-fw fa-times" aria-hidden="true" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/index.html"><a class="padding" href="../../index.html"><i class="fa-fw fas fa-home" aria-hidden="true"></i> Home</a></li>
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <nav id="R-content-wrapper" class="highlightable" aria-label="Menu">
+        <div id="R-scrollbar" aria-hidden="true"><div id="R-scrollbar-thumb"></div></div>
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="parent " data-nav-id="/tutorials/index.html"><a class="padding default-animation" href="../../tutorials/index.html"><b>1. </b>Tutorials<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/tutorials/quickstart/index.html"><a class="padding" href="../../tutorials/quickstart/index.html">Quickstart<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="active " data-nav-id="/tutorials/basics/index.html"><a class="padding" href="../../tutorials/basics/index.html" aria-current="page">Step-by-step tutorial<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tutorials/protelis/index.html"><a class="padding" href="../../tutorials/protelis/index.html">Protelis Incarnation Tutorial<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tutorials/sapere/index.html"><a class="padding" href="../../tutorials/sapere/index.html">SAPERE Incarnation Tutorial<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tutorials/scafi/index.html"><a class="padding" href="../../tutorials/scafi/index.html">Scafi Incarnation Tutorial<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+            <li class="" data-nav-id="/howtos/index.html"><a class="padding default-animation" href="../../howtos/index.html"><b>2. </b>How-to Guides<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/explanation/index.html"><a class="padding default-animation" href="../../explanation/index.html"><b>3. </b>Explanation<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/reference/index.html"><a class="padding default-animation" href="../../reference/index.html"><b>4. </b>Reference<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu"></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <div class="nav-title padding">More</div>
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="https://github.com/AlchemistSimulator/Alchemist"><a class="padding" href="https://github.com/AlchemistSimulator/Alchemist" rel="external"><i class='fab fa-fw fa-github'></i> GitHub repo<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="https://youtube.com/@alchemistsimulator"><a class="padding" href="https://youtube.com/@alchemistsimulator" rel="external"><i class='fab fa-youtube'></i> YouTube channel<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/showcase/"><a class="padding" href="../../showcase/"><i class='fas fa-fw fa-camera'></i> Use cases<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/license/"><a class="padding" href="../../license/"><i class='fas fa-balance-scale'></i> License<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tags/"><a class="padding" href="../../tags/"><i class='fas fa-fw fa-tags'></i> Tags<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-historyclearer">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-history" aria-hidden="true"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <button>Clear History</button>
+                </div>
+                <div class="clear"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><div class="padding">
+    <div><strong>Alchemist Simulator 51.0.1</strong></div>
+    <br>
+    <a
+        class="github-button"
+        href="https://github.com/AlchemistSimulator/Alchemist/releases/latest/"
+        data-icon="octicon-cloud-download" aria-label="Download Alchemist-full on GitHub"
+    >
+    Download
+    </a>
+    <a
+        class="github-button"
+        href="https://github.com/AlchemistSimulator/Alchemist"
+        data-icon="octicon-star"
+        data-show-count="true"
+        aria-label="Star McShelby/hugo-theme-relearn on GitHub"
+    >
+    Star
+    </a>
+    <a
+        class="github-button"
+        href="https://github.com/AlchemistSimulator/Alchemist/fork"
+        data-icon="octicon-repo-forked"
+        data-show-count="true"
+        aria-label="Fork McShelby/hugo-theme-relearn on GitHub"
+    >
+    Fork
+    </a>
+    <p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn"><span class="fas fa-heart"></span></a> by <a href="https://gohugo.io/">Hugo</a></p>
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+</div></div>
+      </nav>
+    </aside>
     <div id="R-body" class="default-animation">
       <div id="R-body-overlay"></div>
-      <nav id="R-topbar">
-        <div class="topbar-wrapper">
-          <div class="topbar-sidebar-divider"></div>
+      <header id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
           <div class="topbar-area topbar-area-start" data-area="start">
-            <div class="topbar-button topbar-button-sidebar" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
-<span class="btn cstyle link noborder notitle interactive"><button onclick="toggleNav()" type="button"title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide" data-title-width-s="hide" data-title-width-m="hide" data-title-width-l="hide">
+<span class="btn cstyle button link noborder interactive"><button data-button-action="toggle-nav" type="button" title="Menu (CTRL&#43;ALT&#43;n)" aria-expanded="false"><i class="fa-fw fas fa-bars" aria-hidden="true"></i> <span class="title">Menu</span></button></span>
             </div>
-            <div class="topbar-button topbar-button-toc" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
-<span class="btn cstyle link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button"title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-list-alt"></i></button></span>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show" data-title-width-s="hide" data-title-width-m="hide" data-title-width-l="hide">
+<span class="btn cstyle button link noborder interactive"><button data-button-action="toggle-flyout" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)" aria-expanded="false"><i class="fa-fw fas fa-table-list" aria-hidden="true"></i> <span class="title">Table of Contents</span></button></span>
               <div class="topbar-content">
                 <div class="topbar-content-wrapper">
-<nav class="TableOfContents">
+<nav class="TableOfContents" aria-label="Table of Contents">
   <ul>
     <li><a href="#import-the-infrastructure">Import the infrastructure</a></li>
     <li><a href="#writing-and-launching-simple-simulations">Writing and launching simple simulations</a>
@@ -139,20 +195,24 @@
               </div>
             </div>
           </div>
-          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../index.html"><span itemprop="name">The Alchemist Simulator</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../tutorials/index.html"><span itemprop="name">Tutorials</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Step-by-step tutorial</span><meta itemprop="position" content="3"></li>
-          </ol>
+          <div class="topbar-area topbar-area-middle" data-area="middle">
+            <nav class="topbar-breadcrumbs breadcrumbs highlightable" aria-label="Breadcrumbs" data-overflow-title="The Alchemist Simulator &gt; Tutorials &gt; Step-by-step tutorial">
+              <ol itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../index.html"><span itemprop="name">The Alchemist Simulator</span></a><meta itemprop="position" content="1"><span class="breadcrumbs-separator">&nbsp;>&nbsp;</span></li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../tutorials/index.html"><span itemprop="name">Tutorials</span></a><meta itemprop="position" content="2"><span class="breadcrumbs-separator">&nbsp;>&nbsp;</span></li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class="" aria-current="page"><span itemprop="name">Step-by-step tutorial</span><meta itemprop="position" content="3"></li>
+              </ol>
+            </nav>
+          </div>
           <div class="topbar-area topbar-area-end" data-area="end">
-            <div class="topbar-button topbar-button-edit" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
-<span class="btn cstyle link noborder notitle interactive"><a href="https://github.com/AlchemistSimulator/Alchemist/edit/master/site/content/tutorials/basics/_index.md" rel="external" title="Edit (CTRL+ALT+w)"><i class="fa-fw fas fa-pen"></i></a></span>
+            <div class="topbar-button topbar-button-edit default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show" data-title-width-s="hide" data-title-width-m="hide" data-title-width-l="hide">
+<span class="btn cstyle button link noborder interactive"><a href="https://github.com/AlchemistSimulator/Alchemist/edit/master/site/content/tutorials/basics/_index.md" rel="external" title="Edit page (CTRL&#43;ALT&#43;w)"><i class="fa-fw fas fa-pen" aria-hidden="true"></i> <span class="title">Edit page</span></a></span>
             </div>
-            <div class="topbar-button topbar-button-prev" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
-<span class="btn cstyle link noborder notitle interactive"><a href="../../tutorials/quickstart/index.html" title="Quickstart (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show" data-title-width-s="hide" data-title-width-m="hide" data-title-width-l="hide">
+<span class="btn cstyle button link noborder interactive"><a href="../../tutorials/quickstart/index.html" title="Quickstart (🡐)"><i class="fa-fw fas fa-chevron-left" aria-hidden="true"></i> <span class="title">Previous page</span></a></span>
             </div>
-            <div class="topbar-button topbar-button-next" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
-<span class="btn cstyle link noborder notitle interactive"><a href="../../tutorials/protelis/index.html" title="Protelis Incarnation Tutorial (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show" data-title-width-s="hide" data-title-width-m="hide" data-title-width-l="hide">
+<span class="btn cstyle button link noborder interactive"><a href="../../tutorials/protelis/index.html" title="Protelis Incarnation Tutorial (🡒)"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i> <span class="title">Next page</span></a></span>
             </div>
-            <div class="topbar-button topbar-button-more" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
-<span class="btn cstyle link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button"title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show" data-title-width-s="hide" data-title-width-m="hide" data-title-width-l="hide">
+<span class="btn cstyle button link noborder interactive"><button data-button-action="toggle-flyout" type="button" title="More" aria-expanded="false"><i class="fa-fw fas fa-ellipsis-v" aria-hidden="true"></i> <span class="title">More</span></button></span>
               <div class="topbar-content">
                 <div class="topbar-content-wrapper">
                   <div class="topbar-area topbar-area-more" data-area="more">
@@ -162,14 +222,14 @@
             </div>
           </div>
         </div>
-      </nav>
+      </header>
       <div id="R-main-overlay"></div>
-      <main id="R-body-inner" class="highlightable tutorials" tabindex="-1">
+      <main id="R-main" class="highlightable tutorials">
         <div class="flex-block-wrapper">
 <article class="default">
   <header class="headline">
-<div class="R-taxonomy taxonomy-tags cstyle tags" title="Tags" style="--VARIABLE-TAGS-BG-color: var(--INTERNAL-TAG-BG-color);">
-  <i class="fa-fw fas fa-layer-group"></i>
+<div class="R-taxonomy taxonomy-tags tags" title="Tags">
+  <i class="fa-fw fas fa-layer-group" aria-hidden="true"></i>
   <ul>
     <li><a class="term-link" href="../../tags/basics/index.html">Basics</a></li>
     <li><a class="term-link" href="../../tags/deployment/index.html">Deployment</a></li>
@@ -187,15 +247,16 @@
 <h1 id="step-by-step-tutorial">Step-by-step tutorial</h1>
 
 <p>In this page, we show an up to date version the examples that are presented in the tutorial paper presented at
-<a href="https://www.discotec.org/2021/dais.html" rel="external">DAIS 2021</a>
-(one of the three conferences of <a href="https://www.discotec.org/2021/" rel="external">DisCoTec 2021</a>).</p>
+<a class="print-url" href="https://www.discotec.org/2021/dais.html" rel="external">DAIS 2021</a>
+(one of the three conferences of <a class="print-url" href="https://www.discotec.org/2021/" rel="external">DisCoTec 2021</a>).</p>
 <p>This tutorial features some companion videos, embedded in this page.</p>
 
-<details open class=" box cstyle notices info">
-  <summary class="box-label" tabindex="-1">
-    <i class="fa-fw fas fa-info-circle"></i> 
+
+<div role="note" aria-labelledby="R-box-label-93699b9bdeb0459fe1071c60251052ad" class="box cstyle callout notices info">
+  <div id="R-box-label-93699b9bdeb0459fe1071c60251052ad" class="box-label">
+    <i class="fa-fw fas fa-info-circle" aria-hidden="true"></i> 
     Info
-  </summary>
+  </div>
   <div class="box-content">
 <p>The tutorial is also available as a scientific document: <div id="cite-0c2060b5d5013375" style="font-family:monospace;"></div></p>
 <script>
@@ -204,56 +265,60 @@
     });
 </script>
   </div>
-</details>
+</div>
 
-<details open class=" box cstyle notices info">
-  <summary class="box-label" tabindex="-1">
-    <i class="fa-fw fas fa-info-circle"></i> 
+
+<div role="note" aria-labelledby="R-box-label-7c6cb37a0fb4ade3ca46b5b4e7d71b33" class="box cstyle callout notices info">
+  <div id="R-box-label-7c6cb37a0fb4ade3ca46b5b4e7d71b33" class="box-label">
+    <i class="fa-fw fas fa-info-circle" aria-hidden="true"></i> 
     Info
-  </summary>
-  <div class="box-content">
-<p>All code has been open-sourced and it is being actively maintained on <a href="https://github.com/DanySK/DisCoTec-2021-Tutorial" rel="external">GitHub</a></p>
   </div>
-</details>
+  <div class="box-content">
+<p>All code has been open-sourced and it is being actively maintained on <a class="print-url" href="https://github.com/DanySK/DisCoTec-2021-Tutorial" rel="external">GitHub</a></p>
+  </div>
+</div>
 
-<details open class=" box cstyle notices warning">
-  <summary class="box-label" tabindex="-1">
-    <i class="fa-fw fas fa-exclamation-triangle"></i> 
+
+<div role="note" aria-labelledby="R-box-label-b6bfee294dfebee39c8dbf6e289ad03e" class="box cstyle callout notices warning">
+  <div id="R-box-label-b6bfee294dfebee39c8dbf6e289ad03e" class="box-label">
+    <i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i> 
     Warning
-  </summary>
+  </div>
   <div class="box-content">
 <p>Snapshots presented here are from the Java Swing GUI module that was the main UI at the time the tutorial was written,
 and may or may not reflect the current graphical appearance of the examples
 (which can be configured in any case).</p>
   </div>
-</details>
+</div>
 
-<details open class=" box cstyle notices tip">
-  <summary class="box-label" tabindex="-1">
-    <i class="fa-fw fas fa-lightbulb"></i> 
+
+<div role="note" aria-labelledby="R-box-label-d20b42230e10b3788bc43547dbcc02ec" class="box cstyle callout notices tip">
+  <div id="R-box-label-d20b42230e10b3788bc43547dbcc02ec" class="box-label">
+    <i class="fa-fw fas fa-lightbulb" aria-hidden="true"></i> 
     Tip
-  </summary>
+  </div>
   <div class="box-content">
-<p>Simulations in alchemist are written in <a href="https://yaml.org/" rel="external">YAML</a>.
+<p>Simulations in alchemist are written in <a class="print-url" href="https://yaml.org/" rel="external">YAML</a>.
 YAML is pretty intuitive, it can be learnt quickly through
-<em><a href="https://learnxinyminutes.com/docs/yaml/" rel="external">Learn X in Y minutes Where X=yaml</a></em>.
+<em><a class="print-url" href="https://learnxinyminutes.com/docs/yaml/" rel="external">Learn X in Y minutes Where X=yaml</a></em>.
 Even without any prior knowledge, looking at the syntax and comparing it with the information in the aforementioned page
 should provide enough information.</p>
   </div>
-</details>
-<h2 id="import-the-infrastructure">Import the infrastructure</h2>
+</div>
+<h2 id="import-the-infrastructure">Import the infrastructure<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 
-<details open class=" box cstyle notices warning">
-  <summary class="box-label" tabindex="-1">
-    <i class="fa-fw fas fa-exclamation-triangle"></i> 
+
+<div role="note" aria-labelledby="R-box-label-9242ae588c6e97ee08d6f4c5bece5278" class="box cstyle callout notices warning">
+  <div id="R-box-label-9242ae588c6e97ee08d6f4c5bece5278" class="box-label">
+    <i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i> 
     Warning
-  </summary>
+  </div>
   <div class="box-content">
 <p>You need to be able to import an existing Gradle project from GitHub.
 If you have no idea of what I&rsquo;m talking about,
 <a href="../../tutorials/quickstart/index.html">take a step back and make sure you followed the quickstart</a>.</p>
   </div>
-</details>
+</div>
 <ol>
 <li><code>git clone https://github.com/DanySK/DisCoTec-2021-Tutorial.git</code></li>
 <li><code>cd DisCoTec-2021-Tutorial</code></li>
@@ -266,19 +331,20 @@ If you have no idea of what I&rsquo;m talking about,
 </ol>
 <p>The shell should begin to work, download the required components, and pop a graphical interface in front of you.</p>
 
-<details open class=" box cstyle notices note">
-  <summary class="box-label" tabindex="-1">
-    <i class="fa-fw fas fa-exclamation-circle"></i> 
+
+<div role="note" aria-labelledby="R-box-label-7e3621dde50d6a47af9b7a32f7058cb0" class="box cstyle callout notices note">
+  <div id="R-box-label-7e3621dde50d6a47af9b7a32f7058cb0" class="box-label">
+    <i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i> 
     Note
-  </summary>
+  </div>
   <div class="box-content">
-<p>If something went wrong, let us know by <strong><a href="https://github.com/DanySK/DisCoTec-2021-Tutorial/issues/new/choose" rel="external">opening an issue</a></strong>!</p>
+<p>If something went wrong, let us know by <strong><a class="print-url" href="https://github.com/DanySK/DisCoTec-2021-Tutorial/issues/new/choose" rel="external">opening an issue</a></strong>!</p>
 <p>The build system is <em>continuous-integration sensitive</em>.
 If a GUI is not displayed but the proces terminates successfully,
 make sure that you do not have a <code>CI</code> environment variable set to <code>true</code>.</p>
   </div>
-</details>
-<h2 id="writing-and-launching-simple-simulations">Writing and launching simple simulations</h2>
+</div>
+<h2 id="writing-and-launching-simple-simulations">Writing and launching simple simulations<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <p>In this video you will see how to:</p>
 <ol>
 <li>import the example project, and how to use it to run simulations;</li>
@@ -287,17 +353,18 @@ make sure that you do not have a <code>CI</code> environment variable set to <co
 <li>write programs that perform manipulation of data in form of tuples.</li>
 </ol>
 
-<details open class=" box cstyle notices note">
-  <summary class="box-label" tabindex="-1">
-    <i class="fa-fw fas fa-exclamation-circle"></i> 
+
+<div role="note" aria-labelledby="R-box-label-45e51ff029feb0bad254972d17cbc097" class="box cstyle callout notices note">
+  <div id="R-box-label-45e51ff029feb0bad254972d17cbc097" class="box-label">
+    <i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i> 
     Note
-  </summary>
+  </div>
   <div class="box-content">
 <p>This is actually the <strong>second</strong> video of the tutorial.
 The first presents introductory information on the simulator and its meta-model,
 it can be found in the <a href="../../explanation/index.html">Explanation</a> chapter of the documentation.</p>
   </div>
-</details>
+</div>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/nORRuG3VjYU?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
 		</div>
@@ -306,16 +373,17 @@ it can be found in the <a href="../../explanation/index.html">Explanation</a> ch
 updated to execute with the latest version of the simulator.
 You will find this code in the current version of the tutorial.</p>
 
-<details open class=" box cstyle notices tip">
-  <summary class="box-label" tabindex="-1">
-    <i class="fa-fw fas fa-lightbulb"></i> 
+
+<div role="note" aria-labelledby="R-box-label-7b97d46aa1c7eb8806f8cc21a7702a38" class="box cstyle callout notices tip">
+  <div id="R-box-label-7b97d46aa1c7eb8806f8cc21a7702a38" class="box-label">
+    <i class="fa-fw fas fa-lightbulb" aria-hidden="true"></i> 
     Tip
-  </summary>
+  </div>
   <div class="box-content">
 <p>Make changes to the existing configuration files and see what happens!</p>
   </div>
-</details>
-<h3 id="three-connected-devices">Three connected devices</h3>
+</div>
+<h3 id="three-connected-devices">Three connected devices<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
 <p>In this simple example, we simply deploy three nodes in a bidimensional space.
 They do nothing, they are just there.
 Starting the simulation would make it go to infinite time instantly,
@@ -358,17 +426,18 @@ function onClick(element) {
 If links are displayed (see the <a href="../../reference/default-ui/index.html">reference of the graphical interface</a>),
 then the three nodes appear linked.
 
-<details class=" box cstyle notices transparent expand">
+
+<details class="box cstyle callout transparent expand">
   <summary class="box-label">
-    <i class="expander-icon fa-fw fas fa-chevron-right"></i> 
+    <i class="expander-icon fa-fw fas fa-chevron-right" aria-hidden="true"></i> 
     Show snapshot
   </summary>
   <div class="box-content">
-<p><a href="#R-image-7cf50cc813d616a3b0665bfc581b0551" class="lightbox-link"><img alt="Dodgeball" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/3nodes.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-7cf50cc813d616a3b0665bfc581b0551"><img alt="Dodgeball" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/3nodes.png"></a></p>
+<p><a href="#R-image-e834271efa684b4070dd7c0867a3fb6a" class="lightbox-link" id="R-image-e834271efa684b4070dd7c0867a3fb6a-link"><img alt="Dodgeball" class="lazy lightbox rounded figure-image" height="631" loading="lazy" src="../../tutorials/basics/3nodes.png" width="737"></a>
+<span class="lightbox-back" id="R-image-e834271efa684b4070dd7c0867a3fb6a" role="dialog" aria-modal="true" aria-label="Dodgeball" tabindex="-1"><a href="#R-image-e834271efa684b4070dd7c0867a3fb6a-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Dodgeball" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/3nodes.png"></a></span></p>
   </div>
 </details></p>
-<h3 id="a-grid-of-devices-playing-dodgeball">A grid of devices playing dodgeball</h3>
+<h3 id="a-grid-of-devices-playing-dodgeball">A grid of devices playing dodgeball<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
 <p>In this example we create a grid of devices
 and make them play dodgeball. The program to be injected is rather simple:
 some nodes will begin the simulation with a ball, and their goal will be to
@@ -419,25 +488,26 @@ function onClick(element) {
 Devices with a ball are depicted in black. All other devices’ color hue depends on the
 hit count, shifting from red (zero hits) towards blue.</p>
 
-<details class=" box cstyle notices transparent expand">
+
+<details class="box cstyle callout transparent expand">
   <summary class="box-label">
-    <i class="expander-icon fa-fw fas fa-chevron-right"></i> 
+    <i class="expander-icon fa-fw fas fa-chevron-right" aria-hidden="true"></i> 
     Show snapshots
   </summary>
   <div class="box-content">
-<p><a href="#R-image-2c7e433e8669bc1219111912fb8c635f" class="lightbox-link"><img alt="Dodgeball" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/dodgeball00.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-2c7e433e8669bc1219111912fb8c635f"><img alt="Dodgeball" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/dodgeball00.png"></a>
-<a href="#R-image-4e6335cc361739b7bcc2c75ab7938468" class="lightbox-link"><img alt="Dodgeball" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/dodgeball01.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-4e6335cc361739b7bcc2c75ab7938468"><img alt="Dodgeball" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/dodgeball01.png"></a>
-<a href="#R-image-af14b15b1dffaa1eb59b3e922499af51" class="lightbox-link"><img alt="Dodgeball" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/dodgeball02.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-af14b15b1dffaa1eb59b3e922499af51"><img alt="Dodgeball" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/dodgeball02.png"></a>
-<a href="#R-image-85ee3973cb8dde8811d0eb7fa0acedd1" class="lightbox-link"><img alt="Dodgeball" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/dodgeball03.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-85ee3973cb8dde8811d0eb7fa0acedd1"><img alt="Dodgeball" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/dodgeball03.png"></a>
-<a href="#R-image-c430a86462978efda94de2b2e3b10054" class="lightbox-link"><img alt="Dodgeball" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/dodgeball04.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-c430a86462978efda94de2b2e3b10054"><img alt="Dodgeball" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/dodgeball04.png"></a></p>
+<p><a href="#R-image-9c680fda03e1afaa55917f4fdd8b3cb6" class="lightbox-link" id="R-image-9c680fda03e1afaa55917f4fdd8b3cb6-link"><img alt="Dodgeball" class="lazy lightbox rounded figure-image" height="1288" loading="lazy" src="../../tutorials/basics/dodgeball00.png" width="1293"></a>
+<span class="lightbox-back" id="R-image-9c680fda03e1afaa55917f4fdd8b3cb6" role="dialog" aria-modal="true" aria-label="Dodgeball" tabindex="-1"><a href="#R-image-9c680fda03e1afaa55917f4fdd8b3cb6-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Dodgeball" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/dodgeball00.png"></a></span>
+<a href="#R-image-efd4318034aa69a5928dfbafd0eec13a" class="lightbox-link" id="R-image-efd4318034aa69a5928dfbafd0eec13a-link"><img alt="Dodgeball" class="lazy lightbox rounded figure-image" height="1288" loading="lazy" src="../../tutorials/basics/dodgeball01.png" width="1293"></a>
+<span class="lightbox-back" id="R-image-efd4318034aa69a5928dfbafd0eec13a" role="dialog" aria-modal="true" aria-label="Dodgeball" tabindex="-1"><a href="#R-image-efd4318034aa69a5928dfbafd0eec13a-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Dodgeball" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/dodgeball01.png"></a></span>
+<a href="#R-image-dd7987fb75df70f64e7e1cc714708c08" class="lightbox-link" id="R-image-dd7987fb75df70f64e7e1cc714708c08-link"><img alt="Dodgeball" class="lazy lightbox rounded figure-image" height="1288" loading="lazy" src="../../tutorials/basics/dodgeball02.png" width="1293"></a>
+<span class="lightbox-back" id="R-image-dd7987fb75df70f64e7e1cc714708c08" role="dialog" aria-modal="true" aria-label="Dodgeball" tabindex="-1"><a href="#R-image-dd7987fb75df70f64e7e1cc714708c08-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Dodgeball" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/dodgeball02.png"></a></span>
+<a href="#R-image-9b4b3a1de17cf4e8432fe12bbf0c8e3a" class="lightbox-link" id="R-image-9b4b3a1de17cf4e8432fe12bbf0c8e3a-link"><img alt="Dodgeball" class="lazy lightbox rounded figure-image" height="1288" loading="lazy" src="../../tutorials/basics/dodgeball03.png" width="1293"></a>
+<span class="lightbox-back" id="R-image-9b4b3a1de17cf4e8432fe12bbf0c8e3a" role="dialog" aria-modal="true" aria-label="Dodgeball" tabindex="-1"><a href="#R-image-9b4b3a1de17cf4e8432fe12bbf0c8e3a-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Dodgeball" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/dodgeball03.png"></a></span>
+<a href="#R-image-4bc2f9b28904145aa17c6d6396e401ec" class="lightbox-link" id="R-image-4bc2f9b28904145aa17c6d6396e401ec-link"><img alt="Dodgeball" class="lazy lightbox rounded figure-image" height="1288" loading="lazy" src="../../tutorials/basics/dodgeball04.png" width="1293"></a>
+<span class="lightbox-back" id="R-image-4bc2f9b28904145aa17c6d6396e401ec" role="dialog" aria-modal="true" aria-label="Dodgeball" tabindex="-1"><a href="#R-image-4bc2f9b28904145aa17c6d6396e401ec-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Dodgeball" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/dodgeball04.png"></a></span></p>
   </div>
 </details>
-<h3 id="a-gradient-on-a-grid-of-devices">A gradient on a grid of devices</h3>
+<h3 id="a-gradient-on-a-grid-of-devices">A gradient on a grid of devices<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
 <p>In this example, we implement with the SAPERE incarnation a very simple
 specification of a gradient, a pattern that is considered to be the basis of many
 other patterns <sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup></p>
@@ -490,22 +560,23 @@ function onClick(element) {
 Source devices have a central black dot. Devices’ color hue depends on the gradient
 value, shifting from red (low) towards blue (high).</p>
 
-<details class=" box cstyle notices transparent expand">
+
+<details class="box cstyle callout transparent expand">
   <summary class="box-label">
-    <i class="expander-icon fa-fw fas fa-chevron-right"></i> 
+    <i class="expander-icon fa-fw fas fa-chevron-right" aria-hidden="true"></i> 
     Show snapshots
   </summary>
   <div class="box-content">
-<p><a href="#R-image-79a6dca9c1995ea3b03999591faf8f0b" class="lightbox-link"><img alt="Gradient" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/gradient00.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-79a6dca9c1995ea3b03999591faf8f0b"><img alt="Gradient" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/gradient00.png"></a>
-<a href="#R-image-90a424575ae33f14f39d98c208d17ab8" class="lightbox-link"><img alt="Gradient" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/gradient01.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-90a424575ae33f14f39d98c208d17ab8"><img alt="Gradient" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/gradient01.png"></a>
-<a href="#R-image-970bc4a80be50f6429f5580d5388dcc8" class="lightbox-link"><img alt="Gradient" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/gradient02.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-970bc4a80be50f6429f5580d5388dcc8"><img alt="Gradient" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/gradient02.png"></a></p>
+<p><a href="#R-image-e101633e0bab69f84bdfcf49cbbefdfb" class="lightbox-link" id="R-image-e101633e0bab69f84bdfcf49cbbefdfb-link"><img alt="Gradient" class="lazy lightbox rounded figure-image" height="1288" loading="lazy" src="../../tutorials/basics/gradient00.png" width="1293"></a>
+<span class="lightbox-back" id="R-image-e101633e0bab69f84bdfcf49cbbefdfb" role="dialog" aria-modal="true" aria-label="Gradient" tabindex="-1"><a href="#R-image-e101633e0bab69f84bdfcf49cbbefdfb-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Gradient" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/gradient00.png"></a></span>
+<a href="#R-image-21f857edf3f3b8d4a8e2f40bc4f5e4a6" class="lightbox-link" id="R-image-21f857edf3f3b8d4a8e2f40bc4f5e4a6-link"><img alt="Gradient" class="lazy lightbox rounded figure-image" height="1288" loading="lazy" src="../../tutorials/basics/gradient01.png" width="1293"></a>
+<span class="lightbox-back" id="R-image-21f857edf3f3b8d4a8e2f40bc4f5e4a6" role="dialog" aria-modal="true" aria-label="Gradient" tabindex="-1"><a href="#R-image-21f857edf3f3b8d4a8e2f40bc4f5e4a6-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Gradient" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/gradient01.png"></a></span>
+<a href="#R-image-9450d91b2b66c2ee9c996b5c5c07ec07" class="lightbox-link" id="R-image-9450d91b2b66c2ee9c996b5c5c07ec07-link"><img alt="Gradient" class="lazy lightbox rounded figure-image" height="1288" loading="lazy" src="../../tutorials/basics/gradient02.png" width="1293"></a>
+<span class="lightbox-back" id="R-image-9450d91b2b66c2ee9c996b5c5c07ec07" role="dialog" aria-modal="true" aria-label="Gradient" tabindex="-1"><a href="#R-image-9450d91b2b66c2ee9c996b5c5c07ec07-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Gradient" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/gradient02.png"></a></span></p>
   </div>
 </details>
-<h3 id="arbitrary-network-graphs">Arbitrary network graphs</h3>
-<p>This example showcases some complex deployments made possible by Alchemist via <a href="https://github.com/graphstream/" rel="external">Graphstream</a></p>
+<h3 id="arbitrary-network-graphs">Arbitrary network graphs<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>This example showcases some complex deployments made possible by Alchemist via <a class="print-url" href="https://github.com/graphstream/" rel="external">Graphstream</a></p>
 
 <script>
 
@@ -539,9 +610,9 @@ function onClick(element) {
 </div>
 <p>The example creates a single environment with three advanced deployments. From left to right: a
 Lobster graph, a banana tree, and a scale-free network with preferential attachment.</p>
-<p><a href="#R-image-1334bd4276edd886d1bf3c08745593c5" class="lightbox-link"><img alt="Arbitrary graphs" class="lazy lightbox figure-image" loading="lazy" src="../../images/simulator/graphstream.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-1334bd4276edd886d1bf3c08745593c5"><img alt="Arbitrary graphs" class="lazy lightbox lightbox-image" loading="lazy" src="../../images/simulator/graphstream.png"></a></p>
-<h2 id="advanced-examples">Advanced examples</h2>
+<p><a href="#R-image-4073eaa4eb08e1a2c7ba30c4ca2b6a88" class="lightbox-link" id="R-image-4073eaa4eb08e1a2c7ba30c4ca2b6a88-link"><img alt="Arbitrary graphs" class="lazy lightbox rounded figure-image" loading="lazy" src="../../images/simulator/graphstream.png"></a>
+<span class="lightbox-back" id="R-image-4073eaa4eb08e1a2c7ba30c4ca2b6a88" role="dialog" aria-modal="true" aria-label="Arbitrary graphs" tabindex="-1"><a href="#R-image-4073eaa4eb08e1a2c7ba30c4ca2b6a88-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Arbitrary graphs" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../images/simulator/graphstream.png"></a></span></p>
+<h2 id="advanced-examples">Advanced examples<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
 			<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/crZM6Idpg74?autoplay=0&amp;controls=1&amp;end=0&amp;loop=0&amp;mute=0&amp;start=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" title="YouTube video"></iframe>
 		</div>
@@ -553,7 +624,7 @@ Lobster graph, a banana tree, and a scale-free network with preferential attachm
 <li>use OpenStreetMap data to simulate on real-world maps; and</li>
 <li>export data from simulations and configure batches exploring all possible combinations</li>
 </ol>
-<h3 id="node-mobility-and-indoor-environments">Node mobility and indoor environments</h3>
+<h3 id="node-mobility-and-indoor-environments">Node mobility and indoor environments<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
 <p>Many interesting scenarios the simulator targets
 require mobility and a richer environment. In the following example, we show
 a group of mobile devices estimating the distance from a point of interest (the
@@ -607,23 +678,24 @@ function onClick(element) {
 <p>In the following snapshots, mobile devices progressively explore the location, while measuring the distance from a point of interest
 via gradient (red nodes are closer to the point of interest; purple ones are farther).</p>
 
-<details class=" box cstyle notices transparent expand">
+
+<details class="box cstyle callout transparent expand">
   <summary class="box-label">
-    <i class="expander-icon fa-fw fas fa-chevron-right"></i> 
+    <i class="expander-icon fa-fw fas fa-chevron-right" aria-hidden="true"></i> 
     Show snapshots
   </summary>
   <div class="box-content">
-<p><a href="#R-image-e047bc7c58e54c9113863f90679e84c2" class="lightbox-link"><img alt="Mobility in indoor environments" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/chiaravalle00.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-e047bc7c58e54c9113863f90679e84c2"><img alt="Mobility in indoor environments" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/chiaravalle00.png"></a>
-<a href="#R-image-479899e43070c83d416a817bea875b3a" class="lightbox-link"><img alt="Mobility in indoor environments" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/chiaravalle01.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-479899e43070c83d416a817bea875b3a"><img alt="Mobility in indoor environments" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/chiaravalle01.png"></a>
-<a href="#R-image-2efa8fbb16d61cdafd08793ce510bd89" class="lightbox-link"><img alt="Mobility in indoor environments" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/chiaravalle02.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-2efa8fbb16d61cdafd08793ce510bd89"><img alt="Mobility in indoor environments" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/chiaravalle02.png"></a>
-<a href="#R-image-1de33047526daaf3d0bbe9170b861c94" class="lightbox-link"><img alt="Mobility in indoor environments" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/chiaravalle03.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-1de33047526daaf3d0bbe9170b861c94"><img alt="Mobility in indoor environments" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/chiaravalle03.png"></a></p>
+<p><a href="#R-image-42f6bb7f562898d6e260011d7b708598" class="lightbox-link" id="R-image-42f6bb7f562898d6e260011d7b708598-link"><img alt="Mobility in indoor environments" class="lazy lightbox rounded figure-image" height="1254" loading="lazy" src="../../tutorials/basics/chiaravalle00.png" width="855"></a>
+<span class="lightbox-back" id="R-image-42f6bb7f562898d6e260011d7b708598" role="dialog" aria-modal="true" aria-label="Mobility in indoor environments" tabindex="-1"><a href="#R-image-42f6bb7f562898d6e260011d7b708598-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Mobility in indoor environments" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/chiaravalle00.png"></a></span>
+<a href="#R-image-7d0df42cf26a01658e4c1dcbe909505f" class="lightbox-link" id="R-image-7d0df42cf26a01658e4c1dcbe909505f-link"><img alt="Mobility in indoor environments" class="lazy lightbox rounded figure-image" height="1254" loading="lazy" src="../../tutorials/basics/chiaravalle01.png" width="855"></a>
+<span class="lightbox-back" id="R-image-7d0df42cf26a01658e4c1dcbe909505f" role="dialog" aria-modal="true" aria-label="Mobility in indoor environments" tabindex="-1"><a href="#R-image-7d0df42cf26a01658e4c1dcbe909505f-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Mobility in indoor environments" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/chiaravalle01.png"></a></span>
+<a href="#R-image-42aeb9e3d022d57b9a7c92c400fdd4ed" class="lightbox-link" id="R-image-42aeb9e3d022d57b9a7c92c400fdd4ed-link"><img alt="Mobility in indoor environments" class="lazy lightbox rounded figure-image" height="1254" loading="lazy" src="../../tutorials/basics/chiaravalle02.png" width="855"></a>
+<span class="lightbox-back" id="R-image-42aeb9e3d022d57b9a7c92c400fdd4ed" role="dialog" aria-modal="true" aria-label="Mobility in indoor environments" tabindex="-1"><a href="#R-image-42aeb9e3d022d57b9a7c92c400fdd4ed-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Mobility in indoor environments" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/chiaravalle02.png"></a></span>
+<a href="#R-image-3a38bfa88a5dcae8e01bcaa57d5254fa" class="lightbox-link" id="R-image-3a38bfa88a5dcae8e01bcaa57d5254fa-link"><img alt="Mobility in indoor environments" class="lazy lightbox rounded figure-image" height="1254" loading="lazy" src="../../tutorials/basics/chiaravalle03.png" width="855"></a>
+<span class="lightbox-back" id="R-image-3a38bfa88a5dcae8e01bcaa57d5254fa" role="dialog" aria-modal="true" aria-label="Mobility in indoor environments" tabindex="-1"><a href="#R-image-3a38bfa88a5dcae8e01bcaa57d5254fa-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Mobility in indoor environments" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/chiaravalle03.png"></a></span></p>
   </div>
 </details>
-<h3 id="real-world-maps-and-gps-traces">Real-world maps and GPS traces</h3>
+<h3 id="real-world-maps-and-gps-traces">Real-world maps and GPS traces<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
 <p>The simulator can
 load data from OpenStreetMap exports, navigate devices towards a destination
 along streets by relying on GraphHopper or by using GPS traces in GPX format,
@@ -679,19 +751,20 @@ function onClick(element) {
 </div>
 <p>The following snapshots depict the simulation in execution.</p>
 
-<details class=" box cstyle notices transparent expand">
+
+<details class="box cstyle callout transparent expand">
   <summary class="box-label">
-    <i class="expander-icon fa-fw fas fa-chevron-right"></i> 
+    <i class="expander-icon fa-fw fas fa-chevron-right" aria-hidden="true"></i> 
     Show snapshots
   </summary>
   <div class="box-content">
-<p><a href="#R-image-a7eccb3bbe0a821a7f7f449b68bc83b1" class="lightbox-link"><img alt="Venice" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/venice.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-a7eccb3bbe0a821a7f7f449b68bc83b1"><img alt="Venice" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/venice.png"></a>
-<a href="#R-image-b0e66094f09901dfdfdcfe0b92cf75ff" class="lightbox-link"><img alt="Venice" class="lazy lightbox figure-image" loading="lazy" src="../../tutorials/basics/venice2.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-b0e66094f09901dfdfdcfe0b92cf75ff"><img alt="Venice" class="lazy lightbox lightbox-image" loading="lazy" src="../../tutorials/basics/venice2.png"></a></p>
+<p><a href="#R-image-22cf974e51307b718f73ffe3fa1b27ec" class="lightbox-link" id="R-image-22cf974e51307b718f73ffe3fa1b27ec-link"><img alt="Venice" class="lazy lightbox rounded figure-image" height="1077" loading="lazy" src="../../tutorials/basics/venice.png" width="703"></a>
+<span class="lightbox-back" id="R-image-22cf974e51307b718f73ffe3fa1b27ec" role="dialog" aria-modal="true" aria-label="Venice" tabindex="-1"><a href="#R-image-22cf974e51307b718f73ffe3fa1b27ec-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Venice" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/venice.png"></a></span>
+<a href="#R-image-c4b4f44b5fe3c48505b3f6d7735756ef" class="lightbox-link" id="R-image-c4b4f44b5fe3c48505b3f6d7735756ef-link"><img alt="Venice" class="lazy lightbox rounded figure-image" height="1077" loading="lazy" src="../../tutorials/basics/venice2.png" width="703"></a>
+<span class="lightbox-back" id="R-image-c4b4f44b5fe3c48505b3f6d7735756ef" role="dialog" aria-modal="true" aria-label="Venice" tabindex="-1"><a href="#R-image-c4b4f44b5fe3c48505b3f6d7735756ef-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Venice" class="lazy lightbox rounded lightbox-image" loading="lazy" src="../../tutorials/basics/venice2.png"></a></span></p>
   </div>
 </details>
-<h3 id="in-depth-analysis-of-simulated-scenarios">In-depth analysis of simulated scenarios</h3>
+<h3 id="in-depth-analysis-of-simulated-scenarios">In-depth analysis of simulated scenarios<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
 <p>The following snippet showcases the aforementioned features by enriching
 the example of a gradient in an indoor environment presented previously with:</p>
 <ol>
@@ -772,11 +845,12 @@ function onClick(element) {
 </span></span></code></pre></div></div>
 </div>
 
-<details open class=" box cstyle notices info">
-  <summary class="box-label" tabindex="-1">
-    <i class="fa-fw fas fa-info-circle"></i> 
+
+<div role="note" aria-labelledby="R-box-label-34a9c41fd3291a6400d0045f8f416b44" class="box cstyle callout notices info">
+  <div id="R-box-label-34a9c41fd3291a6400d0045f8f416b44" class="box-label">
+    <i class="fa-fw fas fa-info-circle" aria-hidden="true"></i> 
     Info
-  </summary>
+  </div>
   <div class="box-content">
 <p>This example:</p>
 <ul>
@@ -785,7 +859,7 @@ function onClick(element) {
 <li><a href="../../howtos/simulation/export/index.html">uses the data export infrastructure</a></li>
 </ul>
   </div>
-</details>
+</div>
 <div class="footnotes" role="doc-endnotes">
 <hr>
 <ol>
@@ -811,143 +885,25 @@ function onClick(element) {
 </div>
 
   <footer class="footline">
-              <i class='fa-fw fas fa-calendar'></i> Jan 19, 2022
+              <i class='fa-fw fas fa-calendar-days' aria-hidden="true"></i> Jan 19, 2022
   </footer>
 </article>
         </div>
       </main>
     </div>
-    <aside id="R-sidebar" class="default-animation">
-      <div id="R-header-topbar" class="default-animation"></div>
-      <div id="R-header-wrapper" class="default-animation">
-        <div id="R-header" class="default-animation">
-<div style="white-space: nowrap;">
-    <div style="max-width: 100%; display: inline-block; ">
-        <img alt="The Alchemist Logo" src="../../images/logo.svg"/>
-    </div>
-</div>
-
-        </div>
-        <search><form action="../../search/index.html" method="get">
-          <div class="searchbox default-animation">
-            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-search"></i></button>
-            <label class="a11y-only" for="R-search-by">Search</label>
-            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
-            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-times" title="Clear search"></i></button>
-          </div>
-        </form></search>
-      </div>
-      <div id="R-homelinks" class="default-animation homelinks">
-        <div class="R-menu-divider default-animation">
-          <hr class="padding">
-        </div>
-        <div class="R-sidebarmenu R-shortcutmenu-homelinks">
-          <ul class="space collapsible-menu">
-            <li class="" data-nav-url="../../index.html"><a class="padding" href="../../index.html"><i class="fa-fw fas fa-home"></i> Home</a></li>
-          </ul>
-        </div>
-        <div class="R-menu-divider default-animation">
-          <hr class="padding">
-        </div>
-        <div class="R-sidebarmenu R-shortcutmenu-headercontrols">
-          <ul class="">
-          </ul>
-        </div>
-        <div class="R-menu-divider default-animation">
-          <hr class="padding">
-        </div>
-      </div>
-      <div id="R-content-wrapper" class="highlightable">
-        <div class="R-sidebarmenu R-shortcutmenu-main">
-          <ul class="enlarge morespace collapsible-menu">
-            <li class="parent " data-nav-url="../../tutorials/index.html"><a class="padding" href="../../tutorials/index.html"><b>1. </b>Tutorials<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-e1e8c1e70c5500b49e8dda2dc550651a" class="collapsible-menu">
-            <li class="" data-nav-url="../../tutorials/quickstart/index.html"><a class="padding" href="../../tutorials/quickstart/index.html">Quickstart<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="active " data-nav-url="../../tutorials/basics/index.html"><a class="padding" href="../../tutorials/basics/index.html">Step-by-step tutorial<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-url="../../tutorials/protelis/index.html"><a class="padding" href="../../tutorials/protelis/index.html">Protelis Incarnation Tutorial<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-url="../../tutorials/sapere/index.html"><a class="padding" href="../../tutorials/sapere/index.html">SAPERE Incarnation Tutorial<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-url="../../tutorials/scafi/index.html"><a class="padding" href="../../tutorials/scafi/index.html">Scafi Incarnation Tutorial<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-url="../../howtos/index.html"><a class="padding" href="../../howtos/index.html"><b>2. </b>How-to Guides<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-435cd60099784c14f4922700a72c8414" class="collapsible-menu"></ul></li>
-            <li class="" data-nav-url="../../explanation/index.html"><a class="padding" href="../../explanation/index.html"><b>3. </b>Explanation<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-547d30965b8467ddcbfa08ec6013372a" class="collapsible-menu"></ul></li>
-            <li class="" data-nav-url="../../reference/index.html"><a class="padding" href="../../reference/index.html"><b>4. </b>Reference<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-66002f201bef818664bb81aa67490c58" class="collapsible-menu"></ul></li>
-          </ul>
-        </div>
-        <div class="R-sidebarmenu R-shortcutmenu-shortcuts">
-          <div class="nav-title padding">More</div>
-          <ul class="space collapsible-menu">
-            <li class="" data-nav-url="https://github.com/AlchemistSimulator/Alchemist"><a class="padding" href="https://github.com/AlchemistSimulator/Alchemist" rel="external"><i class='fab fa-fw fa-github'></i> GitHub repo<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-url="https://youtube.com/@alchemistsimulator"><a class="padding" href="https://youtube.com/@alchemistsimulator" rel="external"><i class='fab fa-youtube'></i> YouTube channel<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-url="../../showcase/"><a class="padding" href="../../showcase/"><i class='fas fa-fw fa-camera'></i> Use cases<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-url="../../license/"><a class="padding" href="../../license/"><i class='fas fa-balance-scale'></i> License<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-url="../../tags/"><a class="padding" href="../../tags/"><i class='fas fa-fw fa-tags'></i> Tags<i class="fa-fw fas fa-check read-icon"></i></a></li>
-          </ul>
-        </div>
-        <div id="R-footer-margin"></div>
-        <div class="R-menu-divider default-animation">
-          <hr class="padding">
-        </div>
-        <div class="R-sidebarmenu R-shortcutmenu-footercontrols">
-          <ul class="">
-            <li class="R-historyclearer">
-              <div class="padding menu-control">
-                <i class="fa-fw fas fa-history"></i>
-                <span>&nbsp;</span>
-                <div class="control-style">
-                  <button>Clear History</button>
-                </div>
-                <div class="clear"></div>
-              </div>
-            </li>
-          </ul>
-        </div>
-<div id="R-footer"><div class="padding">
-    <div><strong>Alchemist Simulator 51.0.0</strong></div>
-    <br>
-    <a
-        class="github-button"
-        href="https://github.com/AlchemistSimulator/Alchemist/releases/latest/"
-        data-icon="octicon-cloud-download" aria-label="Download Alchemist-full on GitHub"
-    >
-    Download
-    </a>
-    <a
-        class="github-button"
-        href="https://github.com/AlchemistSimulator/Alchemist"
-        data-icon="octicon-star"
-        data-show-count="true"
-        aria-label="Star McShelby/hugo-theme-relearn on GitHub"
-    >
-    Star
-    </a>
-    <a
-        class="github-button"
-        href="https://github.com/AlchemistSimulator/Alchemist/fork"
-        data-icon="octicon-repo-forked"
-        data-show-count="true"
-        aria-label="Fork McShelby/hugo-theme-relearn on GitHub"
-    >
-    Fork
-    </a>
-    <p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn"><span class="fas fa-heart"></span></a> by <a href="https://gohugo.io/">Hugo</a></p>
-    <script async defer src="https://buttons.github.io/buttons.js"></script>
-</div></div>
-      </div>
-    </aside>
-    <script src="../../js/js-yaml/js-yaml.min.js?1798305588" defer></script>
-    <script src="../../js/d3/d3-color.min.js?1798305588" defer></script>
-    <script src="../../js/d3/d3-dispatch.min.js?1798305588" defer></script>
-    <script src="../../js/d3/d3-drag.min.js?1798305588" defer></script>
-    <script src="../../js/d3/d3-ease.min.js?1798305588" defer></script>
-    <script src="../../js/d3/d3-interpolate.min.js?1798305588" defer></script>
-    <script src="../../js/d3/d3-selection.min.js?1798305588" defer></script>
-    <script src="../../js/d3/d3-timer.min.js?1798305588" defer></script>
-    <script src="../../js/d3/d3-transition.min.js?1798305588" defer></script>
-    <script src="../../js/d3/d3-zoom.min.js?1798305588" defer></script>
-    <script src="../../js/mermaid/mermaid.min.js?1798305588" defer></script>
-    <script>
-      window.relearn.themeUseMermaid = JSON.parse("{}");
-    </script>
-    <script src="../../js/clipboard/clipboard.min.js?1798305588" defer></script>
-    <script src="../../js/perfect-scrollbar/perfect-scrollbar.min.js?1798305588" defer></script>
-    <script src="../../js/theme.min.js?1798305588" defer></script>
+    <script src="../../alchemist/site/themes/hugo-theme-relearn/assets/js/js-yaml/js-yaml.umd.min.7ecffd6d0199987e6fbfb8ddf78965544b81bf2dc5bca8c3a920e53b1b058e75.js" defer></script>
+    <script src="../../alchemist/site/themes/hugo-theme-relearn/assets/js/d3/d3-color.min.41ebabc615acf63e5af87a1d565f16c3ce73f00c1394772a624780f7c6c7244b.js" defer></script>
+    <script src="../../alchemist/site/themes/hugo-theme-relearn/assets/js/d3/d3-dispatch.min.5afe071dad74c14cd580f540c9ec85b0755eed78b7f9ed3e9f63b989fc41aa4b.js" defer></script>
+    <script src="../../alchemist/site/themes/hugo-theme-relearn/assets/js/d3/d3-drag.min.da7f489ebae8418e53759d2df5e9327eb9bedcdb4aa93feb065beda31f085232.js" defer></script>
+    <script src="../../alchemist/site/themes/hugo-theme-relearn/assets/js/d3/d3-ease.min.1c6cf6a8e676624967a8d193ccea2cca605b63d33d922b2e11205e4b331ec478.js" defer></script>
+    <script src="../../alchemist/site/themes/hugo-theme-relearn/assets/js/d3/d3-interpolate.min.09b66887d084b49bf14c93867522e366ce846bee53b9f632c1c3a5e2b00f891a.js" defer></script>
+    <script src="../../alchemist/site/themes/hugo-theme-relearn/assets/js/d3/d3-selection.min.1dcd563b613b841dbe5a536df5289b0ac64c233a21bc1e954651cbe2a4809877.js" defer></script>
+    <script src="../../alchemist/site/themes/hugo-theme-relearn/assets/js/d3/d3-timer.min.f6b80ed73b21d01658db60d1c04adb88adc70f885346ae07d59ed69ba0348849.js" defer></script>
+    <script src="../../alchemist/site/themes/hugo-theme-relearn/assets/js/d3/d3-transition.min.85f3b76042e41fa517fb03e931d62ea5c7066a435d55ac605288cc6675f2a250.js" defer></script>
+    <script src="../../alchemist/site/themes/hugo-theme-relearn/assets/js/d3/d3-zoom.min.5fcc9d4b4c14da3de574a0638c938ccfb8771a97e1b666be2d327170e7cdbdc3.js" defer></script>
+    <script src="../../alchemist/site/themes/hugo-theme-relearn/assets/js/mermaid/mermaid.min.9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820.js" defer></script>
+    <script type="application/json" id="R-mermaid-config">{}</script>
+    <script src="../../alchemist/site/themes/hugo-theme-relearn/assets/js/theme.min.df322bff45ead90c3961f2174789b3420cd20b9d8e20f1a1a93cfe98608decf5.js" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false" aria-label="Notifications" popover="manual"></div>
   </body>
 </html>
