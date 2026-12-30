@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
-    <meta name="generator" content="Hugo 0.170.1">
+    <meta name="generator" content="Hugo 0.173.2">
     <meta name="generator" content="Relearn 9.7.1">
     <meta name="description" content="The recommended way to run the simulator and fetch all the required modules.">
     <meta name="author" content="Danilo Pianini">
@@ -29,8 +29,8 @@
       "indexFile": "searchindex.en.min.fa12f7ec0a3314fefacdd3fc217b3813ba2e66deaccd2aca5380490d53d054fc.js"
     }</script>
     <link href="../../../alchemist/site/themes/hugo-theme-relearn/assets/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet" media="print" class="R-async-style"><noscript><link href="../../../alchemist/site/themes/hugo-theme-relearn/assets/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet"></noscript>
-    <link href="../../../css/theme.min.f2bafa3e9baf38457e37c5912bd683c77506857a678f34c2a7ba67539512b7fe.css" rel="stylesheet">
-    <link href="../../../css/format-html.min.5b730eb25b3f7550a4ac2733bf59455a520720afca4afa085c1ce59c59d31bbe.css" rel="stylesheet" id="R-format-style">
+    <link href="../../../css/theme.min.ccc1a87fe954817ce46da5eec1c8215a1565b7e3f1cdec4996feb89c6cb80474.css" rel="stylesheet">
+    <link href="../../../css/format-html.min.7543d615fbb855fa902754969a7fb600af5e9deeb4421d70a351c88ce33e9ecf.css" rel="stylesheet" id="R-format-style">
     <script type="application/json" id="R-theme-config">{
       "disableInlineCopyToClipboard": false,
       "enableBlockCodeWrap": true,
@@ -128,7 +128,7 @@
           </ul>
         </div>
 <div id="R-footer" class="default-animation"><div class="padding">
-    <div><strong>Alchemist Simulator 51.0.2</strong></div>
+    <div><strong>Alchemist Simulator 51.0.3</strong></div>
     <br>
     <a
         class="github-button"
@@ -241,7 +241,7 @@ As first step, use <code>git</code> to locally clone this repository.</p>
 and executed via the <code>runAll</code> Gradle task.</p>
 <p>For each YAML file in <code>src/main/yaml</code> a task <code>runFileName</code> will be created.</p>
 <p>In order to launch, open a terminal and move to the project root folder, then on UNIX:</p>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>./gradlew runAll</span></span></code></pre></div>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>./gradlew runAll</span></span></code></pre></div>
 <p>On Windows:</p>
 <pre><code>gradlew.bat runAll</code></pre>
 <p>Press &lt;kb&gt;P&lt;/kb&gt; to start the simulation.
@@ -255,9 +255,9 @@ including the specification of the required libraries,
 including their name, their version, and how they get bundled;
 while the former is the actual script that launches the simulator.</p>
 <p>The build script imports the bundled alchemist dependencies as:</p>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span>dependencies {
-</span></span><span style="display:flex;"><span>    implementation(libs.bundles.alchemist)
-</span></span><span style="display:flex;"><span>}</span></span></code></pre></div>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;tab-size:4;-webkit-text-size-adjust:none"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex"><span>dependencies {
+</span></span><span style="display:flex"><span>    implementation(libs.bundles.alchemist)
+</span></span><span style="display:flex"><span>}</span></span></code></pre></div>
 <p>You will either need to import the full version of alchemist (but it's not recommended, as it pulls in a lot of dependencies you probably don't want),
 or manually declare which modules you want to include into your Alchemist simulations.</p>
 <p>At the very least, you want to pull in an incarnation.
@@ -266,27 +266,27 @@ This can be done directly in the build file, or (recommended way) through the TO
 let's say that you want to pull in the module for simulating on real-world maps,
 and that you also need a library named <code>bar</code> at version <code>1.2.3</code>, from group <code>io.github.foo</code>, available on <a class="print-url" href="https://search.maven.org/" rel="external">Maven Central</a>.
 You could import both of them by changing the catalog as follows:</p>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span>[versions]
-</span></span><span style="display:flex;"><span>alchemist = <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;&amp;lt;the version of alchemist is here&amp;gt;&amp;#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[libraries]
-</span></span><span style="display:flex;"><span>alchemist = { module = <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;it.unibo.alchemist:alchemist&amp;#34;, version.ref = &amp;#34;alchemist&amp;#34; }</span>
-</span></span><span style="display:flex;"><span>alchemist-incarnation-protelis = { module = <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;it.unibo.alchemist:alchemist-incarnation-protelis&amp;#34;, version.ref = &amp;#34;alchemist&amp;#34; }</span>
-</span></span><span style="display:flex;"><span>alchemist-swingui = { module = <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;it.unibo.alchemist:alchemist-swingui&amp;#34;, version.ref = &amp;#34;alchemist&amp;#34; }</span>
-</span></span><span style="display:flex;"><span><span style="color:#78787e"># The following two lines are additions, the first defines the maps module of alchemist...</span>
-</span></span><span style="display:flex;"><span>alchemist-maps = { module = <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;it.unibo.alchemist:alchemist-maps&amp;#34;, version.ref = &amp;#34;alchemist&amp;#34; }</span>
-</span></span><span style="display:flex;"><span><span style="color:#78787e"># ...the second the custom library with a more compact syntax as there is no need to reuse the version defined above.</span>
-</span></span><span style="display:flex;"><span>foobar = <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;io.github.foo:bar:1.2.3&amp;#34;</span>
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span>[bundles]
-</span></span><span style="display:flex;"><span>alchemist = [
-</span></span><span style="display:flex;"><span>    <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;alchemist&amp;#34;,</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;alchemist-incarnation-protelis&amp;#34;,</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;alchemist-swingui&amp;#34;,</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#78787e"># Adding the newly defined libraries to the alchemist bundle makes them available automatically</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;alchemist-maps&amp;#34;,</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;foobar&amp;#34;</span>
-</span></span><span style="display:flex;"><span>]</span></span></code></pre></div>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;tab-size:4;-webkit-text-size-adjust:none"><code class="language-toml" data-lang="toml"><span style="display:flex"><span>[versions]
+</span></span><span style="display:flex"><span>alchemist = <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;&amp;lt;the version of alchemist is here&amp;gt;&amp;#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>[libraries]
+</span></span><span style="display:flex"><span>alchemist = { module = <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;it.unibo.alchemist:alchemist&amp;#34;, version.ref = &amp;#34;alchemist&amp;#34; }</span>
+</span></span><span style="display:flex"><span>alchemist-incarnation-protelis = { module = <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;it.unibo.alchemist:alchemist-incarnation-protelis&amp;#34;, version.ref = &amp;#34;alchemist&amp;#34; }</span>
+</span></span><span style="display:flex"><span>alchemist-swingui = { module = <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;it.unibo.alchemist:alchemist-swingui&amp;#34;, version.ref = &amp;#34;alchemist&amp;#34; }</span>
+</span></span><span style="display:flex"><span><span style="color:#78787e"># The following two lines are additions, the first defines the maps module of alchemist...</span>
+</span></span><span style="display:flex"><span>alchemist-maps = { module = <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;it.unibo.alchemist:alchemist-maps&amp;#34;, version.ref = &amp;#34;alchemist&amp;#34; }</span>
+</span></span><span style="display:flex"><span><span style="color:#78787e"># ...the second the custom library with a more compact syntax as there is no need to reuse the version defined above.</span>
+</span></span><span style="display:flex"><span>foobar = <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;io.github.foo:bar:1.2.3&amp;#34;</span>
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>[bundles]
+</span></span><span style="display:flex"><span>alchemist = [
+</span></span><span style="display:flex"><span>    <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;alchemist&amp;#34;,</span>
+</span></span><span style="display:flex"><span>    <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;alchemist-incarnation-protelis&amp;#34;,</span>
+</span></span><span style="display:flex"><span>    <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;alchemist-swingui&amp;#34;,</span>
+</span></span><span style="display:flex"><span>    <span style="color:#78787e"># Adding the newly defined libraries to the alchemist bundle makes them available automatically</span>
+</span></span><span style="display:flex"><span>    <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;alchemist-maps&amp;#34;,</span>
+</span></span><span style="display:flex"><span>    <span style="color:#ff5c57">&amp;</span><span style="color:#78787e">#34;foobar&amp;#34;</span>
+</span></span><span style="display:flex"><span>]</span></span></code></pre></div>
 <p>The build script defines some tasks meant to run Alchemist from the command line through Gradle with ease.
 There will be one task for each simulation file in <code>src/main/yaml</code>, dynamically detected and prepared by Gradle.
 You can see a summary of the tasks for running Alchemist by issuing
@@ -300,8 +300,8 @@ more information about them can be found <a class="print-url" href="https://alch
 </details>
 
 
-<div role="note" aria-labelledby="R-box-label-abcbe769ff96ebf02ed947ccb8d69dbb" class="box cstyle callout notices info">
-  <div id="R-box-label-abcbe769ff96ebf02ed947ccb8d69dbb" class="box-label">
+<div role="note" aria-labelledby="R-box-label-8c0ccdce7734b36faf7e41ad635c1fe6" class="box cstyle callout notices info">
+  <div id="R-box-label-8c0ccdce7734b36faf7e41ad635c1fe6" class="box-label">
     <i class="fa-fw fas fa-info-circle" aria-hidden="true"></i> 
     Info
   </div>
@@ -330,7 +330,7 @@ and leverage the Gradle toolchains to obtain an Alchemist-compatible Java Virtua
     <script src="../../../alchemist/site/themes/hugo-theme-relearn/assets/js/d3/d3-zoom.min.5fcc9d4b4c14da3de574a0638c938ccfb8771a97e1b666be2d327170e7cdbdc3.js" defer></script>
     <script src="../../../alchemist/site/themes/hugo-theme-relearn/assets/js/mermaid/mermaid.min.9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820.js" defer></script>
     <script type="application/json" id="R-mermaid-config">{}</script>
-    <script src="../../../alchemist/site/themes/hugo-theme-relearn/assets/js/theme.min.df322bff45ead90c3961f2174789b3420cd20b9d8e20f1a1a93cfe98608decf5.js" defer></script>
+    <script src="../../../alchemist/site/themes/hugo-theme-relearn/assets/js/theme.min.1d99a2c9966501f57dc8f8d518c1c745b07aa0d055d60ee34b9e4a6e299f00f9.js" defer></script>
     <div id="toast-container" role="status" aria-live="polite" aria-atomic="false" aria-label="Notifications" popover="manual"></div>
   </body>
 </html>

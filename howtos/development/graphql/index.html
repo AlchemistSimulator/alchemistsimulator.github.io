@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
-    <meta name="generator" content="Hugo 0.170.1">
+    <meta name="generator" content="Hugo 0.173.2">
     <meta name="generator" content="Relearn 9.7.1">
     <meta name="description" content="How to create a new Query, Subscription, or Mutation using the GraphQL API">
     <meta name="author" content="Danilo Pianini">
@@ -29,8 +29,8 @@
       "indexFile": "searchindex.en.min.fa12f7ec0a3314fefacdd3fc217b3813ba2e66deaccd2aca5380490d53d054fc.js"
     }</script>
     <link href="../../../alchemist/site/themes/hugo-theme-relearn/assets/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet" media="print" class="R-async-style"><noscript><link href="../../../alchemist/site/themes/hugo-theme-relearn/assets/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet"></noscript>
-    <link href="../../../css/theme.min.f2bafa3e9baf38457e37c5912bd683c77506857a678f34c2a7ba67539512b7fe.css" rel="stylesheet">
-    <link href="../../../css/format-html.min.5b730eb25b3f7550a4ac2733bf59455a520720afca4afa085c1ce59c59d31bbe.css" rel="stylesheet" id="R-format-style">
+    <link href="../../../css/theme.min.ccc1a87fe954817ce46da5eec1c8215a1565b7e3f1cdec4996feb89c6cb80474.css" rel="stylesheet">
+    <link href="../../../css/format-html.min.7543d615fbb855fa902754969a7fb600af5e9deeb4421d70a351c88ce33e9ecf.css" rel="stylesheet" id="R-format-style">
     <script type="application/json" id="R-theme-config">{
       "disableInlineCopyToClipboard": false,
       "enableBlockCodeWrap": true,
@@ -130,7 +130,7 @@
           </ul>
         </div>
 <div id="R-footer" class="default-animation"><div class="padding">
-    <div><strong>Alchemist Simulator 51.0.2</strong></div>
+    <div><strong>Alchemist Simulator 51.0.3</strong></div>
     <br>
     <a
         class="github-button"
@@ -231,7 +231,7 @@ can run on platforms like Android, iOS, Kotlin/JS or Kotlin/Native.</p>
 <ol>
 <li>Include the <code>alchemist-graphql</code> common source set in your project.</li>
 </ol>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span>implementation(alchemist(<span style="color:#5af78e">&#34;graphql&#34;</span>))</span></span></code></pre></div>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;tab-size:4;-webkit-text-size-adjust:none"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex"><span>implementation(alchemist(<span style="color:#5af78e">&#34;graphql&#34;</span>))</span></span></code></pre></div>
 <ol start="2">
 <li>Define the structure of the data you need when executing one of the provided
 operations, inside a set of files with <code>.graphql</code> extension placed in the
@@ -239,23 +239,23 @@ operations, inside a set of files with <code>.graphql</code> extension placed in
 The following is an example of a query that retrieves the contents of a node
 by its ID:</li>
 </ol>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-graphql" data-lang="graphql"><span style="display:flex;"><span><span style="color:#78787e"># NodeQuery.graphql</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff5c57">query</span> <span style="color:#f3f99d">Node</span>(<span style="color:#ff5c57">$id</span>: <span style="color:#f3f99d">Int</span>!) {
-</span></span><span style="display:flex;"><span>    nodeById(id: <span style="color:#ff5c57">$id</span>) {
-</span></span><span style="display:flex;"><span>        contents {
-</span></span><span style="display:flex;"><span>            entries {
-</span></span><span style="display:flex;"><span>                molecule {
-</span></span><span style="display:flex;"><span>                    name
-</span></span><span style="display:flex;"><span>                }
-</span></span><span style="display:flex;"><span>                concentration
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    }
-</span></span><span style="display:flex;"><span>}</span></span></code></pre></div>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;tab-size:4;-webkit-text-size-adjust:none"><code class="language-graphql" data-lang="graphql"><span style="display:flex"><span><span style="color:#78787e"># NodeQuery.graphql</span>
+</span></span><span style="display:flex"><span><span style="color:#ff5c57">query</span> <span style="color:#f3f99d">Node</span>(<span style="color:#ff5c57">$id</span>: <span style="color:#f3f99d">Int</span>!) {
+</span></span><span style="display:flex"><span>    nodeById(id: <span style="color:#ff5c57">$id</span>) {
+</span></span><span style="display:flex"><span>        contents {
+</span></span><span style="display:flex"><span>            entries {
+</span></span><span style="display:flex"><span>                molecule {
+</span></span><span style="display:flex"><span>                    name
+</span></span><span style="display:flex"><span>                }
+</span></span><span style="display:flex"><span>                concentration
+</span></span><span style="display:flex"><span>            }
+</span></span><span style="display:flex"><span>        }
+</span></span><span style="display:flex"><span>    }
+</span></span><span style="display:flex"><span>}</span></span></code></pre></div>
 
 
-<div role="note" aria-labelledby="R-box-label-40c4aa0a2f6fe94b20befa931d2dc8fa" class="box cstyle callout notices tip">
-  <div id="R-box-label-40c4aa0a2f6fe94b20befa931d2dc8fa" class="box-label">
+<div role="note" aria-labelledby="R-box-label-b9131560e820d354824ea5c96adbdc8a" class="box cstyle callout notices tip">
+  <div id="R-box-label-b9131560e820d354824ea5c96adbdc8a" class="box-label">
     <i class="fa-fw fas fa-lightbulb" aria-hidden="true"></i> 
     Use GraphiQL to build client&rsquo;s operations files
   </div>
@@ -277,10 +277,10 @@ called in previously defined files.</p>
 to execute them.</p>
 </li>
 </ol>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex;"><span><span style="color:#ff6ac1">val</span> client: GraphQLClient = <span style="color:#f3f99d">GraphQLClientFactory</span>.basicClient()
-</span></span><span style="display:flex;"><span><span style="color:#78787e">/* `NodeQuery` is the generated code for the
-</span></span></span><span style="display:flex;"><span><span style="color:#78787e">    GraphQL operation defined in the example above */</span>
-</span></span><span style="display:flex;"><span><span style="color:#ff6ac1">val</span> node: Node? = client.query(NodeQuery(nodeId = <span style="color:#ff9f43">10</span>)).execute().<span style="color:#ff6ac1">data</span></span></span></code></pre></div>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;tab-size:4;-webkit-text-size-adjust:none"><code class="language-kotlin" data-lang="kotlin"><span style="display:flex"><span><span style="color:#ff6ac1">val</span> client: GraphQLClient = <span style="color:#f3f99d">GraphQLClientFactory</span>.basicClient()
+</span></span><span style="display:flex"><span><span style="color:#78787e">/* `NodeQuery` is the generated code for the
+</span></span></span><span style="display:flex"><span><span style="color:#78787e">    GraphQL operation defined in the example above */</span>
+</span></span><span style="display:flex"><span><span style="color:#ff6ac1">val</span> node: Node? = client.query(NodeQuery(nodeId = <span style="color:#ff9f43">10</span>)).execute().<span style="color:#ff6ac1">data</span></span></span></code></pre></div>
 
   <footer class="footline">
   </footer>
@@ -300,7 +300,7 @@ to execute them.</p>
     <script src="../../../alchemist/site/themes/hugo-theme-relearn/assets/js/d3/d3-zoom.min.5fcc9d4b4c14da3de574a0638c938ccfb8771a97e1b666be2d327170e7cdbdc3.js" defer></script>
     <script src="../../../alchemist/site/themes/hugo-theme-relearn/assets/js/mermaid/mermaid.min.9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820.js" defer></script>
     <script type="application/json" id="R-mermaid-config">{}</script>
-    <script src="../../../alchemist/site/themes/hugo-theme-relearn/assets/js/theme.min.df322bff45ead90c3961f2174789b3420cd20b9d8e20f1a1a93cfe98608decf5.js" defer></script>
+    <script src="../../../alchemist/site/themes/hugo-theme-relearn/assets/js/theme.min.1d99a2c9966501f57dc8f8d518c1c745b07aa0d055d60ee34b9e4a6e299f00f9.js" defer></script>
     <div id="toast-container" role="status" aria-live="polite" aria-atomic="false" aria-label="Notifications" popover="manual"></div>
   </body>
 </html>

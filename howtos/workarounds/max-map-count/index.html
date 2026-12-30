@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
-    <meta name="generator" content="Hugo 0.170.1">
+    <meta name="generator" content="Hugo 0.173.2">
     <meta name="generator" content="Relearn 9.7.1">
     <meta name="description" content="Known issue of some Java Virtual Machine implementations when requested to use more than 64GB of RAM">
     <meta name="author" content="Danilo Pianini">
@@ -29,8 +29,8 @@
       "indexFile": "searchindex.en.min.fa12f7ec0a3314fefacdd3fc217b3813ba2e66deaccd2aca5380490d53d054fc.js"
     }</script>
     <link href="../../../alchemist/site/themes/hugo-theme-relearn/assets/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet" media="print" class="R-async-style"><noscript><link href="../../../alchemist/site/themes/hugo-theme-relearn/assets/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet"></noscript>
-    <link href="../../../css/theme.min.f2bafa3e9baf38457e37c5912bd683c77506857a678f34c2a7ba67539512b7fe.css" rel="stylesheet">
-    <link href="../../../css/format-html.min.5b730eb25b3f7550a4ac2733bf59455a520720afca4afa085c1ce59c59d31bbe.css" rel="stylesheet" id="R-format-style">
+    <link href="../../../css/theme.min.ccc1a87fe954817ce46da5eec1c8215a1565b7e3f1cdec4996feb89c6cb80474.css" rel="stylesheet">
+    <link href="../../../css/format-html.min.7543d615fbb855fa902754969a7fb600af5e9deeb4421d70a351c88ce33e9ecf.css" rel="stylesheet" id="R-format-style">
     <script type="application/json" id="R-theme-config">{
       "disableInlineCopyToClipboard": false,
       "enableBlockCodeWrap": true,
@@ -128,7 +128,7 @@
           </ul>
         </div>
 <div id="R-footer" class="default-animation"><div class="padding">
-    <div><strong>Alchemist Simulator 51.0.2</strong></div>
+    <div><strong>Alchemist Simulator 51.0.3</strong></div>
     <br>
     <a
         class="github-button"
@@ -238,8 +238,8 @@
 additional configuration might be required.</p>
 
 
-<div role="note" aria-labelledby="R-box-label-d71ad3bf89c3fe25901accd5ed3402f3" class="box cstyle callout notices info">
-  <div id="R-box-label-d71ad3bf89c3fe25901accd5ed3402f3" class="box-label">
+<div role="note" aria-labelledby="R-box-label-ad69e65b0ff2e838360b18db2ae966f2" class="box cstyle callout notices info">
+  <div id="R-box-label-ad69e65b0ff2e838360b18db2ae966f2" class="box-label">
     <i class="fa-fw fas fa-info-circle" aria-hidden="true"></i> 
     Info
   </div>
@@ -262,8 +262,8 @@ They are not memory leaks in Alchemist (hence the reason why they do not happen 
 <h2 id="solution">Solution<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 
 
-<div role="note" aria-labelledby="R-box-label-c75954b82b504d9ce9d6af9dfa084eb8" class="box cstyle callout notices warning">
-  <div id="R-box-label-c75954b82b504d9ce9d6af9dfa084eb8" class="box-label">
+<div role="note" aria-labelledby="R-box-label-ea7a8921da2735fcb940bd24fdbf2eb3" class="box cstyle callout notices warning">
+  <div id="R-box-label-ea7a8921da2735fcb940bd24fdbf2eb3" class="box-label">
     <i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i> 
     Warning
   </div>
@@ -276,12 +276,12 @@ One possible way is to instruct <code>sysctl</code> through a configuration file
 (e.g., <code>/etc/sysctl.d/99-vm-max-map-count.conf</code>)
 including the following line: <code>vm.max_map_count=&lt;custom max_map_count&gt;</code>.
 This can be done on a <strong>root</strong> shell via:</p>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo sh -c <span style="color:#5af78e">&#39;echo &#34;vm.max_map_count=&lt;custom max_map_count&gt;&#34; &gt; /etc/sysctl.d/99-vm-max-map-count.conf&#39;</span>
-</span></span><span style="display:flex;"><span>sudo sysctl --system</span></span></code></pre></div>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>sudo sh -c <span style="color:#5af78e">&#39;echo &#34;vm.max_map_count=&lt;custom max_map_count&gt;&#34; &gt; /etc/sysctl.d/99-vm-max-map-count.conf&#39;</span>
+</span></span><span style="display:flex"><span>sudo sysctl --system</span></span></code></pre></div>
 
 
-<div role="note" aria-labelledby="R-box-label-f5326d745c672062a67759260eadebaa" class="box cstyle callout notices tip">
-  <div id="R-box-label-f5326d745c672062a67759260eadebaa" class="box-label">
+<div role="note" aria-labelledby="R-box-label-402b98f248085259f64fcfc930111bca" class="box cstyle callout notices tip">
+  <div id="R-box-label-402b98f248085259f64fcfc930111bca" class="box-label">
     <i class="fa-fw fas fa-lightbulb" aria-hidden="true"></i> 
     Computing a &ldquo;good&rdquo; value for max_map_count
   </div>
@@ -295,19 +295,19 @@ This can be done on a <strong>root</strong> shell via:</p>
 <ul>
 <li><strong>128GB</strong></li>
 </ul>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo bash -c <span style="color:#5af78e">&#39;echo &#34;vm.max_map_count=524288&#34; &gt; /etc/sysctl.d/99-vm-max-map-count.conf&#39;</span> <span style="color:#ff6ac1">&amp;&amp;</span> sudo sysctl --system</span></span></code></pre></div>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>sudo bash -c <span style="color:#5af78e">&#39;echo &#34;vm.max_map_count=524288&#34; &gt; /etc/sysctl.d/99-vm-max-map-count.conf&#39;</span> <span style="color:#ff6ac1">&amp;&amp;</span> sudo sysctl --system</span></span></code></pre></div>
 <ul>
 <li><strong>256GB</strong></li>
 </ul>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo bash -c <span style="color:#5af78e">&#39;echo &#34;vm.max_map_count=1048576&#34; &gt; /etc/sysctl.d/99-vm-max-map-count.conf&#39;</span> <span style="color:#ff6ac1">&amp;&amp;</span> sudo sysctl --system</span></span></code></pre></div>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>sudo bash -c <span style="color:#5af78e">&#39;echo &#34;vm.max_map_count=1048576&#34; &gt; /etc/sysctl.d/99-vm-max-map-count.conf&#39;</span> <span style="color:#ff6ac1">&amp;&amp;</span> sudo sysctl --system</span></span></code></pre></div>
 <ul>
 <li><strong>512GB</strong></li>
 </ul>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo bash -c <span style="color:#5af78e">&#39;echo &#34;vm.max_map_count=2097152&#34; &gt; /etc/sysctl.d/99-vm-max-map-count.conf&#39;</span> <span style="color:#ff6ac1">&amp;&amp;</span> sudo sysctl --system</span></span></code></pre></div>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>sudo bash -c <span style="color:#5af78e">&#39;echo &#34;vm.max_map_count=2097152&#34; &gt; /etc/sysctl.d/99-vm-max-map-count.conf&#39;</span> <span style="color:#ff6ac1">&amp;&amp;</span> sudo sysctl --system</span></span></code></pre></div>
 <ul>
 <li><strong>1TB</strong></li>
 </ul>
-<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>sudo bash -c <span style="color:#5af78e">&#39;echo &#34;vm.max_map_count=4194304&#34; &gt; /etc/sysctl.d/99-vm-max-map-count.conf&#39;</span> <span style="color:#ff6ac1">&amp;&amp;</span> sudo sysctl --system</span></span></code></pre></div>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre style="color:#e2e4e5;background-color:#282a36;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>sudo bash -c <span style="color:#5af78e">&#39;echo &#34;vm.max_map_count=4194304&#34; &gt; /etc/sysctl.d/99-vm-max-map-count.conf&#39;</span> <span style="color:#ff6ac1">&amp;&amp;</span> sudo sysctl --system</span></span></code></pre></div>
 
   <footer class="footline">
   </footer>
@@ -327,7 +327,7 @@ This can be done on a <strong>root</strong> shell via:</p>
     <script src="../../../alchemist/site/themes/hugo-theme-relearn/assets/js/d3/d3-zoom.min.5fcc9d4b4c14da3de574a0638c938ccfb8771a97e1b666be2d327170e7cdbdc3.js" defer></script>
     <script src="../../../alchemist/site/themes/hugo-theme-relearn/assets/js/mermaid/mermaid.min.9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820.js" defer></script>
     <script type="application/json" id="R-mermaid-config">{}</script>
-    <script src="../../../alchemist/site/themes/hugo-theme-relearn/assets/js/theme.min.df322bff45ead90c3961f2174789b3420cd20b9d8e20f1a1a93cfe98608decf5.js" defer></script>
+    <script src="../../../alchemist/site/themes/hugo-theme-relearn/assets/js/theme.min.1d99a2c9966501f57dc8f8d518c1c745b07aa0d055d60ee34b9e4a6e299f00f9.js" defer></script>
     <div id="toast-container" role="status" aria-live="polite" aria-atomic="false" aria-label="Notifications" popover="manual"></div>
   </body>
 </html>
