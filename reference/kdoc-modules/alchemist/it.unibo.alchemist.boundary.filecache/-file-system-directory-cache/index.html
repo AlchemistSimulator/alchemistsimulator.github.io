@@ -40,11 +40,11 @@
             </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
-        <div class="library-version" id="library-version">51.0.3
+        <div class="library-version" id="library-version">51.1.0
         </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
-                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":/alldocs">alldocs</button>
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":/main">jvm</button>
             <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
                 <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
                 <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
@@ -55,9 +55,9 @@
                     </div>
                         <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
                             <label class="checkbox">
-                                <input type="checkbox" class="checkbox--input" id=":/alldocs" data-filter=":/alldocs">
+                                <input type="checkbox" class="checkbox--input" id=":/main" data-filter=":/main">
                                 <span class="checkbox--icon"></span>
-                                alldocs
+                                jvm
                             </label>
                         </li>
                 </ul>
@@ -92,32 +92,32 @@
         </nav>
         <div id="resizer" class="resizer" data-item-type="BAR"></div>
         <div id="main" data-item-type="SECTION" role="main">
-<div class="main-content" data-page-type="classlike" id="content" pageids="alchemist::it.unibo.alchemist.boundary.filecache/FileSystemDirectoryCache///PointingToDeclaration//-1814946674">
+<div class="main-content" data-page-type="classlike" id="content" pageids="alchemist::it.unibo.alchemist.boundary.filecache/FileSystemDirectoryCache///PointingToDeclaration//-251573632">
   <div class="breadcrumbs"><a href="../../index.html">alchemist</a><span class="delimiter">/</span><a href="../index.html">it.unibo.alchemist.boundary.filecache</a><span class="delimiter">/</span><span class="current">FileSystemDirectoryCache</span></div>
   <div class="cover ">
     <h1 class="cover"><span>File</span><wbr><span>System</span><wbr><span>Directory</span><wbr><span><span>Cache</span></span></h1>
     <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
-      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":/alldocs" data-filterable-set=":/alldocs" data-active="" data-toggle=":/alldocs">alldocs</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":/alldocs"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">FileSystemDirectoryCache</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="index.html">K</a><span class="token operator"> : </span><a href="../-cached-directory-key/index.html">CachedDirectoryKey</a><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">loader<span class="token operator">: </span><a href="../-cacheable-data-loader/index.html">CacheableDataLoader</a><span class="token operator">&lt;</span><a href="index.html">K</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">root<span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html">Path</a></span></span><span class="token punctuation">)</span> : <a href="../-loading-directory-cache/index.html">LoadingDirectoryCache</a><span class="token operator">&lt;</span><a href="index.html">K</a><span class="token operator">&gt; </span></div><p class="paragraph">A <a href="../-loading-directory-cache/index.html">LoadingDirectoryCache</a> storing its entries as directories under a common <span data-unresolved-link="it.unibo.alchemist.boundary.filecache/FileSystemDirectoryCache//#it.unibo.alchemist.boundary.filecache.CacheableDataLoader[TypeParam(bounds=[it.unibo.alchemist.boundary.filecache.CachedDirectoryKey])]#java.nio.file.Path/PointingToCallableParameters(1)/">root</span> on the local file system, loading the missing ones through a <a href="../-cacheable-data-loader/index.html">CacheableDataLoader</a>. It knows nothing about how data is obtained, depending only on <a href="../-cached-directory-key/index.html">CachedDirectoryKey</a>.</p><p class="paragraph">Each entry is loaded at most once, even across processes sharing the same root: callers asking for an entry that is being loaded wait for the loading to complete and then find it in cache. Within a JVM, they synchronize on a monitor per entry; across processes, on an operating system lock of a file per entry, in the <code class="lang-kotlin">.locks</code> directory under <span data-unresolved-link="it.unibo.alchemist.boundary.filecache/FileSystemDirectoryCache//#it.unibo.alchemist.boundary.filecache.CacheableDataLoader[TypeParam(bounds=[it.unibo.alchemist.boundary.filecache.CachedDirectoryKey])]#java.nio.file.Path/PointingToCallableParameters(1)/">root</span>. Different entries can still be loaded in parallel.</p><p class="paragraph">Loaded entries are published with an atomic move, so they are visible either completely or not at all. If file locks are not supported (as on some network file systems), processes do not wait for each other: all of them load the entry, the first one to publish it wins, and the others discard their own copy. This wastes work, but never corrupts the cache.</p><p class="paragraph"><strong>Note!</strong> Entries are <strong>trust-based</strong>: an existing directory is assumed to be complete and valid, and its content is not re-verified on a cache hit. Manual alteration of a cache entry is out of contract.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":/alldocs" data-filterable-set=":/alldocs"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>loader</span></span></u></div></span></div><div><div class="title"><p class="paragraph">fills a cache entry whenever it is missing.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":/alldocs" data-filterable-set=":/alldocs"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>root</span></span></u></div></span></div><div><div class="title"><p class="paragraph">path of the cache root directory, created if missing.</p></div></div></div></div></div><h4 class="tableheader">Type Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":/alldocs" data-filterable-set=":/alldocs"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>K</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the type of <a href="../-cached-directory-key/index.html">CachedDirectoryKey</a> accepted by this cache.</p></div></div></div></div></div></div>    </div>
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":/main" data-filterable-set=":/main" data-active="" data-toggle=":/main">jvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":/main"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">FileSystemDirectoryCache</a><span class="token operator">&lt;</span><span class="token keyword">in </span><a href="index.html">K</a><span class="token operator"> : </span><a href="../-cached-directory-key/index.html">CachedDirectoryKey</a><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">loader<span class="token operator">: </span><a href="../-cacheable-data-loader/index.html">CacheableDataLoader</a><span class="token operator">&lt;</span><a href="index.html">K</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">root<span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html">Path</a></span></span><span class="token punctuation">)</span> : <a href="../-loading-directory-cache/index.html">LoadingDirectoryCache</a><span class="token operator">&lt;</span><a href="index.html">K</a><span class="token operator">&gt; </span></div><p class="paragraph">A <a href="../-loading-directory-cache/index.html">LoadingDirectoryCache</a> storing its entries as directories under a common <a href="-file-system-directory-cache.html">root</a> on the local file system, loading the missing ones through a <a href="../-cacheable-data-loader/index.html">CacheableDataLoader</a>. It knows nothing about how data is obtained, depending only on <a href="../-cached-directory-key/index.html">CachedDirectoryKey</a>.</p><p class="paragraph">Each entry is loaded at most once, even across processes sharing the same root: callers asking for an entry that is being loaded wait for the loading to complete and then find it in cache. Within a JVM, they synchronize on a monitor per entry; across processes, on an operating system lock of a file per entry, in the <code class="lang-kotlin">.locks</code> directory under <a href="-file-system-directory-cache.html">root</a>. Different entries can still be loaded in parallel.</p><p class="paragraph">Loaded entries are published with an atomic move, so they are visible either completely or not at all. If file locks are not supported (as on some network file systems), processes do not wait for each other: all of them load the entry, the first one to publish it wins, and the others discard their own copy. This wastes work, but never corrupts the cache.</p><p class="paragraph"><strong>Note!</strong> Entries are <strong>trust-based</strong>: an existing directory is assumed to be complete and valid, and its content is not re-verified on a cache hit. Manual alteration of a cache entry is out of contract.</p><h4 class="tableheader">Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":/main" data-filterable-set=":/main"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>loader</span></span></u></div></span></div><div><div class="title"><p class="paragraph">fills a cache entry whenever it is missing.</p></div></div></div></div><div class="table-row table-row_content" data-filterable-current=":/main" data-filterable-set=":/main"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>root</span></span></u></div></span></div><div><div class="title"><p class="paragraph">path of the cache root directory, created if missing.</p></div></div></div></div></div><h4 class="tableheader">Type Parameters</h4><div class="table"><div class="table-row table-row_content" data-filterable-current=":/main" data-filterable-set=":/main"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>K</span></span></u></div></span></div><div><div class="title"><p class="paragraph">the type of <a href="../-cached-directory-key/index.html">CachedDirectoryKey</a> accepted by this cache.</p></div></div></div></div></div></div>    </div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
     <div class="tabs-section-body">
       <div data-togglable="CONSTRUCTOR">
         <h2 class="tableheader">Constructors</h2>
-        <div class="table"><a data-name="1272301458%2FConstructors%2F-1814946674" anchor-label="FileSystemDirectoryCache" id="1272301458%2FConstructors%2F-1814946674" data-filterable-set=":/alldocs"></a>
-          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":/alldocs" data-filterable-set=":/alldocs">
+        <div class="table"><a data-name="1272301458%2FConstructors%2F-251573632" anchor-label="FileSystemDirectoryCache" id="1272301458%2FConstructors%2F-251573632" data-filterable-set=":/main"></a>
+          <div class="table-row table-row_content" data-togglable="CONSTRUCTOR" data-filterable-current=":/main" data-filterable-set=":/main">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
                   <div><a href="-file-system-directory-cache.html"><span>File</span><wbr><span>System</span><wbr><span>Directory</span><wbr><span><span>Cache</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1272301458%2FConstructors%2F-1814946674"></span>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1272301458%2FConstructors%2F-251573632"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
                   <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
-                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":/alldocs" data-filterable-set=":/alldocs" data-active="" data-toggle=":/alldocs">alldocs</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":/alldocs"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">loader<span class="token operator">: </span><a href="../-cacheable-data-loader/index.html">CacheableDataLoader</a><span class="token operator">&lt;</span><a href="index.html">K</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">root<span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html">Path</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":/main" data-filterable-set=":/main" data-active="" data-toggle=":/main">jvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":/main"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">loader<span class="token operator">: </span><a href="../-cacheable-data-loader/index.html">CacheableDataLoader</a><span class="token operator">&lt;</span><a href="index.html">K</a><span class="token operator">&gt;</span><span class="token punctuation">, </span></span><span class="parameter ">root<span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html">Path</a></span></span><span class="token punctuation">)</span></div></div>                  </div>
                 </div>
               </div>
             </div>
@@ -126,19 +126,19 @@
       </div>
       <div data-togglable="TYPE">
         <h2 class="tableheader">Types</h2>
-        <div class="table"><a data-name="1564519894%2FClasslikes%2F-1814946674" anchor-label="Companion" id="1564519894%2FClasslikes%2F-1814946674" data-filterable-set=":/alldocs"></a>
-          <div class="table-row table-row_content" data-filterable-current=":/alldocs" data-filterable-set=":/alldocs">
+        <div class="table"><a data-name="1564519894%2FClasslikes%2F-251573632" anchor-label="Companion" id="1564519894%2FClasslikes%2F-251573632" data-filterable-set=":/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/main" data-filterable-set=":/main">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
                   <div><a href="-companion/index.html"><span><span>Companion</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1564519894%2FClasslikes%2F-1814946674"></span>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1564519894%2FClasslikes%2F-251573632"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
                   <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
-                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":/alldocs" data-filterable-set=":/alldocs" data-active="" data-toggle=":/alldocs">alldocs</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":/alldocs"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div><div class="brief "><p class="paragraph">Conventional locations and internal constants for the filesystem cache.</p></div></div>                  </div>
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":/main" data-filterable-set=":/main" data-active="" data-toggle=":/main">jvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":/main"><div class="symbol monospace"><span class="token keyword">object </span><a href="-companion/index.html">Companion</a></div><div class="brief "><p class="paragraph">Conventional locations and internal constants for the filesystem cache.</p></div></div>                  </div>
                 </div>
               </div>
             </div>
@@ -147,19 +147,19 @@
       </div>
       <div data-togglable="FUNCTION">
         <h2 class="tableheader">Functions</h2>
-        <div class="table"><a data-name="-1320674443%2FFunctions%2F-1814946674" anchor-label="get" id="-1320674443%2FFunctions%2F-1814946674" data-filterable-set=":/alldocs"></a>
-          <div class="table-row table-row_content" data-filterable-current=":/alldocs" data-filterable-set=":/alldocs">
+        <div class="table"><a data-name="-1320674443%2FFunctions%2F-251573632" anchor-label="get" id="-1320674443%2FFunctions%2F-251573632" data-filterable-set=":/main"></a>
+          <div class="table-row table-row_content" data-filterable-current=":/main" data-filterable-set=":/main">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
                   <div><a href="get.html"><span><span>get</span></span></a></div>
-<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1320674443%2FFunctions%2F-1814946674"></span>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1320674443%2FFunctions%2F-251573632"></span>
                     <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
                   </span></span></div>
               <div>
                 <div class="title">
                   <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
-                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":/alldocs" data-filterable-set=":/alldocs" data-active="" data-toggle=":/alldocs">alldocs</button></div>
-<div class="content sourceset-dependent-content" data-active="" data-togglable=":/alldocs"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">operator override </span><span class="token keyword">fun </span><a href="get.html"><span class="token function">get</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="index.html">K</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html">Path</a></div><div class="brief "><p class="paragraph">Returns the directory associated with <a href="get.html">key</a>, producing it if absent.</p></div></div>                  </div>
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":/main" data-filterable-set=":/main" data-active="" data-toggle=":/main">jvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":/main"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">operator override </span><span class="token keyword">fun </span><a href="get.html"><span class="token function">get</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="index.html">K</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html">Path</a></div><div class="brief "><p class="paragraph">Returns the directory associated with <a href="get.html">key</a>, producing it if absent.</p></div></div>                  </div>
                 </div>
               </div>
             </div>

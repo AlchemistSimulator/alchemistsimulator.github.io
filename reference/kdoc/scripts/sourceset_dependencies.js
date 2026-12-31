@@ -1,1 +1,1 @@
-sourceset_dependencies='{":/alldocs":[],":/main":[]}'
+sourceset_dependencies='{":/js":[],":/jvm":[],":/main":[],":/wasmJs":[]}'
